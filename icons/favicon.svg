@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#080908"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="11" fill="none" stroke="#fdba5c" stroke-width="1.2" opacity=".75"/>
+  <text x="10" y="18" font-family="Georgia, 'Times New Roman', serif" font-size="7.5" fill="#8f6e76">♥</text>
+  <text x="54" y="18" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="7.5" fill="#fbfaf4">♠</text>
+  <text x="10" y="57" font-family="Georgia, 'Times New Roman', serif" font-size="7.5" fill="#a7c8b5">♣</text>
+  <text x="54" y="57" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="7.5" fill="#fdba5c">♦</text>
+  <text x="32" y="27" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="7" font-weight="bold" letter-spacing="1.4" fill="#fdba5c">SCALA</text>
+  <text x="32" y="48" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="bold" fill="#f2e6a0">40</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "Scala 40 — Segnapunti",
+  "short_name": "Scala 40",
+  "description": "Segnapunti per Scala 40 in due: mani, mazziere, soglia 201/501/1001, penalità dei 100 e partite che riprendono dopo giorni.",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#dae6ea",
+  "theme_color": "#dae6ea",
+  "categories": ["games", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
