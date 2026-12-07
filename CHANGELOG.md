@@ -6,6 +6,16 @@
 
 ## Italiano
 
+### 1.1.2 — 7 dicembre 2026
+
+- **Correzione della copia offline**: il service worker scarica i file
+  ignorando la cache HTTP all'installazione, così `privacy.html` non resta
+  ferma alla versione vecchia.
+- La pagina privacy aperta online aggiorna la propria copia offline; la
+  navigazione offline trova la pagina giusta anche con parametri nell'URL.
+- Versione allineata a **1.1.2** in app, manifest del service worker e link
+  `?v=`.
+
 ### 1.1.1 — 7 dicembre 2026
 
 - Aggiunto il **README bilingue** (italiano/inglese) con funzioni, privacy,
@@ -30,6 +40,15 @@
 ---
 
 ## English
+
+### 1.1.2 — 7 December 2026
+
+- **Offline copy fix**: the service worker downloads files bypassing the HTTP
+  cache at install time, so `privacy.html` no longer stays on the old version.
+- Opening the privacy page online refreshes its offline copy; offline
+  navigation finds the right page even with URL parameters.
+- Version aligned to **1.1.2** in the app, the service worker cache, and the
+  `?v=` URLs.
 
 ### 1.1.1 — 7 December 2026
 

@@ -249,9 +249,9 @@ export function esitoPartita(punti, soglia) {
    fuori dalla pubblicazione i documenti di sviluppo; `robots.txt` indica ai
    motori di ricerca di seguire il sito; `.editorconfig` fissa UTF-8, LF e
    indentazione per chi contribuisce.
-5. **Versioni e cache**: la versione dell'app è `1.1.1` ed è scritta in
+5. **Versioni e cache**: la versione dell'app è `1.1.2` ed è scritta in
    `VERSIONE_APP` (`js/app.js`) e `VERSION` (`sw.js`). A ogni modifica si
-   incrementa l'ultimo numero (`1.1.1` → `1.1.2` → `1.1.3`), si aggiornano i
+   incrementa l'ultimo numero (`1.1.2` → `1.1.3` → `1.1.4`), si aggiornano i
    link `?v=` in `index.html` e `privacy.html` e si aggiunge la voce in
    `CHANGELOG.md`. `privacy.html` entra nella copia offline. La navigazione
    offline serve la pagina richiesta e non sovrascrive più `index.html` quando

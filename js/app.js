@@ -41,7 +41,7 @@ import {
 
 import { calcolaStatistiche } from './statistiche.mjs';
 
-const VERSIONE_APP = '1.1.1';
+const VERSIONE_APP = '1.1.2';
 const $ = (selettore) => document.querySelector(selettore);
 
 const stato = {

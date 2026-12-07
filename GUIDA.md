@@ -197,7 +197,7 @@ Cloudflare Access** (piano Zero Trust gratuito). È più lunga da configurare.
 
 La versione dell'app è scritta in **due punti che devono restare uguali**:
 `VERSIONE_APP` in `js/app.js` e `VERSION` in `sw.js`. A ogni modifica
-incrementa l'ultimo numero: `1.1.1` → `1.1.2` → `1.1.3` e così via. Poi:
+incrementa l'ultimo numero: `1.1.2` → `1.1.3` → `1.1.4` e così via. Poi:
 
 1. aggiorna lo stesso numero nei link `?v=` di `index.html` e `privacy.html`;
 2. annota i cambiamenti in **`CHANGELOG.md`** (note di versione);

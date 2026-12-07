@@ -4,7 +4,7 @@
 
 **Online:** <https://livgirella.github.io/Scala40/>
 **Repository:** <https://github.com/LivGirella/Scala40>
-**Versione / Version:** 1.1.1 · [Note di versione / Release notes](CHANGELOG.md)
+**Versione / Version:** 1.1.2 · [Note di versione / Release notes](CHANGELOG.md)
 
 ---
 
@@ -102,7 +102,7 @@ GitHub Pages ricostruisce da solo in uno o due minuti. Se cambi HTML, CSS o
 JavaScript, segui questo ordine:
 
 1. incrementa `VERSIONE_APP` in `js/app.js` e `VERSION` in `sw.js`
-   (per esempio `1.1.1` → `1.1.2`);
+   (per esempio `1.1.2` → `1.1.3`);
 2. aggiorna lo stesso numero nei link `?v=` di `index.html` e `privacy.html`;
 3. aggiungi la voce in [`CHANGELOG.md`](CHANGELOG.md) con i cambiamenti;
 4. esegui i test e pubblica.
@@ -140,7 +140,7 @@ cambiato.
 - Le statistiche contano solo le partite `finita` con un esito valido; quelle
   interrotte e in corso restano fuori.
 - Quando pubblichi una modifica, incrementa `VERSIONE_APP` in `js/app.js` e
-  `VERSION` in `sw.js` (`1.1.1` → `1.1.2`), aggiorna i link `?v=` in
+  `VERSION` in `sw.js` (`1.1.2` → `1.1.3`), aggiorna i link `?v=` in
   `index.html` e `privacy.html` e annota la novità in `CHANGELOG.md`: così i
   telefoni scaricano davvero i file nuovi.
 - Niente framework, niente build, niente dipendenze: HTML, CSS e JavaScript
@@ -273,7 +273,7 @@ GitHub Pages rebuilds automatically in one or two minutes. If you change HTML,
 CSS, or JavaScript, follow this order:
 
 1. bump `VERSIONE_APP` in `js/app.js` and `VERSION` in `sw.js`
-   (for example `1.1.1` → `1.1.2`);
+   (for example `1.1.2` → `1.1.3`);
 2. update the same number in the `?v=` URLs in `index.html` and
    `privacy.html`;
 3. add an entry to [`CHANGELOG.md`](CHANGELOG.md) describing the changes;
@@ -313,7 +313,7 @@ changed.
 - Statistics count only `finita` games with a valid outcome; abandoned and
   in-progress games are excluded.
 - When publishing a change, bump `VERSIONE_APP` in `js/app.js` and `VERSION`
-  in `sw.js` (`1.1.1` → `1.1.2`), update the `?v=` URLs in `index.html` and
+  in `sw.js` (`1.1.2` → `1.1.3`), update the `?v=` URLs in `index.html` and
   `privacy.html`, and add an entry to `CHANGELOG.md`: this makes phones fetch
   the new files.
 - No framework, no build step, no dependencies: plain HTML, CSS, and

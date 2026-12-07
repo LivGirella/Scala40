@@ -1,19 +1,19 @@
 /* ---------------------------------------------------------------
    Service worker: tiene una copia dell'app per l'uso offline.
    La versione è la stessa di VERSIONE_APP in js/app.js.
-   A ogni modifica incrementa l'ultimo numero (1.1.1 → 1.1.2) e
+   A ogni modifica incrementa l'ultimo numero (1.1.2 → 1.1.3) e
    aggiorna i link ?v= in index.html e privacy.html: così i telefoni
    scaricano davvero il CSS e il JavaScript nuovi.
    ---------------------------------------------------------------- */
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const CACHE = `scala40-v${VERSION}`;
 
 const FILE_BASE = [
   './',
   './index.html',
   './privacy.html',
-  './css/style.css?v=1.1.1',
-  './js/app.js?v=1.1.1',
+  './css/style.css?v=1.1.2',
+  './js/app.js?v=1.1.2',
   './js/regole.mjs',
   './js/statistiche.mjs',
   './js/archivio.js',
@@ -27,8 +27,19 @@ const FILE_BASE = [
 ];
 
 self.addEventListener('install', (evento) => {
+  // "cache: reload" salta la cache HTTP: la copia offline nasce
+  // sempre dai file appena pubblicati, anche se il browser aveva
+  // una versione vecchia di privacy.html.
   evento.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(FILE_BASE))
+    caches.open(CACHE).then((cache) => Promise.all(
+      FILE_BASE.map((url) => fetch(url, { cache: 'reload' })
+        .then((risposta) => {
+          if (!risposta.ok) {
+            throw new Error(`Copia offline non riuscita: ${url}`);
+          }
+          return cache.put(url, risposta);
+        }))
+    ))
   );
 });
 
@@ -59,17 +70,24 @@ self.addEventListener('fetch', (evento) => {
     evento.respondWith(
       fetch(req)
         .then((res) => {
-          // Aggiorna la copia dell'app solo quando si apre la pagina
-          // principale: aprire privacy.html non deve sovrascrivere
-          // index.html nella cache.
+          // Aggiorna la copia della pagina aperta: index.html e
+          // privacy.html restano separati, così aprire l'informativa
+          // non sovrascrive l'app (e viceversa).
           const percorso = new URL(req.url).pathname;
-          if (percorso.endsWith('/') || percorso.endsWith('/index.html')) {
+          const chiave = percorso.endsWith('/') || percorso.endsWith('/index.html')
+            ? './index.html'
+            : percorso.endsWith('/privacy.html')
+              ? './privacy.html'
+              : null;
+
+          if (chiave && res.ok) {
             const copia = res.clone();
-            caches.open(CACHE).then((c) => c.put('./index.html', copia));
+            caches.open(CACHE).then((c) => c.put(chiave, copia));
           }
           return res;
         })
-        .catch(() => caches.match(req).then((trovato) => trovato || caches.match('./index.html')))
+        .catch(() => caches.match(req, { ignoreSearch: true })
+          .then((trovato) => trovato || caches.match('./index.html')))
     );
     return;
   }

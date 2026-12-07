@@ -60,10 +60,10 @@ Stato: **completato il 7 dicembre 2026** (restyling e statistiche compresi).
   - `_config.yml`, `.editorconfig`, `.gitignore`; repository GitHub e
     GitHub Pages collegati.
 - [x] T19 Versioni e note di versione
-  - `VERSIONE_APP` e `VERSION` allineati a `1.1.1`; a ogni modifica si
+  - `VERSIONE_APP` e `VERSION` allineati a `1.1.2`; a ogni modifica si
     incrementa l'ultimo numero.
-  - Service worker `v1.1.1`, privacy nella cache offline e navigazione offline
-    corretta: aprire l'informativa non sovrascrive più `index.html`.
+  - Service worker `v1.1.2`, privacy nella cache offline aggiornata a ogni
+    apertura e navigazione offline corretta (anche con parametri nell'URL).
   - `CHANGELOG.md` bilingue; procedure aggiornate in README e GUIDA.
 
 ## Verifiche fatte
