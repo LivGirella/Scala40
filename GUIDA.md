@@ -195,10 +195,16 @@ Cloudflare Access** (piano Zero Trust gratuito). È più lunga da configurare.
 
 ## 6. Aggiornare l'app
 
-Se modifichi i file e li ripubblichi, cambia `VERSION` in `sw.js`
-(`v1` → `v2`) **e lo stesso numero nei link `?v=` di `index.html`**: così i
-telefoni si accorgono della novità, scaricano il CSS e il JavaScript nuovi e
-mostrano il banner **Ricarica**. Senza questi due cambi il telefono continua a
+La versione dell'app è scritta in **due punti che devono restare uguali**:
+`VERSIONE_APP` in `js/app.js` e `VERSION` in `sw.js`. A ogni modifica
+incrementa l'ultimo numero: `1.1.1` → `1.1.2` → `1.1.3` e così via. Poi:
+
+1. aggiorna lo stesso numero nei link `?v=` di `index.html` e `privacy.html`;
+2. annota i cambiamenti in **`CHANGELOG.md`** (note di versione);
+3. ripubblica.
+
+Così i telefoni si accorgono della novità, scaricano CSS e JavaScript nuovi e
+mostrano il banner **Ricarica**. Senza questi passaggi il telefono continua a
 usare la copia vecchia, anche se sul sito c'è quella nuova.
 
 ---
@@ -210,7 +216,7 @@ usare la copia vecchia, anche se sul sito c'è quella nuova.
 | Doppio clic e non succede niente | Serve il server: `python -m http.server 8000` |
 | Non compare "Installa" su Android | Controlla di essere su `https` e ricarica due volte |
 | Su iPhone non trovo "Aggiungi alla Home" | Devi usare Safari, non Chrome |
-| Vedo ancora la versione vecchia | Cambia `VERSION` in `sw.js` e i link `?v=` in `index.html`, ricarica due volte |
+| Vedo ancora la versione vecchia | Incrementa `VERSIONE_APP` in `js/app.js` e `VERSION` in `sw.js`, aggiorna i link `?v=`, ricarica due volte |
 | I dati sono spariti | Navigazione privata o pulizia dati del browser: recupera dal backup |
 | La foto non si carica | Se è HEIC, scegline un'altra o scattala dall'app |
 | Il fondo è tagliato su iPhone | Deve esserci `100dvh` e `env(safe-area-inset-bottom)` |

@@ -1,18 +1,19 @@
 /* ---------------------------------------------------------------
    Service worker: tiene una copia dell'app per l'uso offline.
-   Quando pubblichi una modifica, alza VERSION di uno (per esempio
-   da v8 a v9) e metti lo stesso numero nei link ?v= di index.html:
-   così i telefoni scaricano davvero il CSS e il JavaScript nuovi.
+   La versione è la stessa di VERSIONE_APP in js/app.js.
+   A ogni modifica incrementa l'ultimo numero (1.1.1 → 1.1.2) e
+   aggiorna i link ?v= in index.html e privacy.html: così i telefoni
+   scaricano davvero il CSS e il JavaScript nuovi.
    ---------------------------------------------------------------- */
-const VERSION = 'v8';
-const CACHE = `scala40-${VERSION}`;
+const VERSION = '1.1.1';
+const CACHE = `scala40-v${VERSION}`;
 
 const FILE_BASE = [
   './',
   './index.html',
   './privacy.html',
-  './css/style.css?v=8',
-  './js/app.js?v=8',
+  './css/style.css?v=1.1.1',
+  './js/app.js?v=1.1.1',
   './js/regole.mjs',
   './js/statistiche.mjs',
   './js/archivio.js',

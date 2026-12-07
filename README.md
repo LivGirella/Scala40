@@ -4,6 +4,7 @@
 
 **Online:** <https://livgirella.github.io/Scala40/>
 **Repository:** <https://github.com/LivGirella/Scala40>
+**Versione / Version:** 1.1.1 · [Note di versione / Release notes](CHANGELOG.md)
 
 ---
 
@@ -98,8 +99,16 @@ git push origin main
 ```
 
 GitHub Pages ricostruisce da solo in uno o due minuti. Se cambi HTML, CSS o
-JavaScript, prima alza `VERSION` in `sw.js` e lo stesso numero nei link `?v=`
-di `index.html`, così i telefoni scaricano i file nuovi.
+JavaScript, segui questo ordine:
+
+1. incrementa `VERSIONE_APP` in `js/app.js` e `VERSION` in `sw.js`
+   (per esempio `1.1.1` → `1.1.2`);
+2. aggiorna lo stesso numero nei link `?v=` di `index.html` e `privacy.html`;
+3. aggiungi la voce in [`CHANGELOG.md`](CHANGELOG.md) con i cambiamenti;
+4. esegui i test e pubblica.
+
+Così i telefoni scaricano i file nuovi e chi legge il repository sa cosa è
+cambiato.
 
 ### Struttura
 
@@ -118,6 +127,7 @@ di `index.html`, così i telefoni scaricano i file nuovi.
 | `tests/` | Test di regole e statistiche |
 | `tools/make-icons.py` | Rigenera le icone con Pillow |
 | `PRIVACY.md` | Sorgente Markdown dell'informativa |
+| `CHANGELOG.md` | Note di versione bilingui |
 | `_config.yml`, `.editorconfig` | Configurazione del sito e dello stile di codice |
 | `robots.txt` | Regole per i motori di ricerca |
 | `GUIDA.md`, `SPEC.md`, `tasks/` | Guida utente, specifica e piano |
@@ -129,9 +139,10 @@ di `index.html`, così i telefoni scaricano i file nuovi.
   perde**, l'altro vince.
 - Le statistiche contano solo le partite `finita` con un esito valido; quelle
   interrotte e in corso restano fuori.
-- Quando pubblichi una modifica, alza `VERSION` in `sw.js` e lo stesso numero
-  nei link `?v=` di `index.html`: così i telefoni scaricano davvero i file
-  nuovi.
+- Quando pubblichi una modifica, incrementa `VERSIONE_APP` in `js/app.js` e
+  `VERSION` in `sw.js` (`1.1.1` → `1.1.2`), aggiorna i link `?v=` in
+  `index.html` e `privacy.html` e annota la novità in `CHANGELOG.md`: così i
+  telefoni scaricano davvero i file nuovi.
 - Niente framework, niente build, niente dipendenze: HTML, CSS e JavaScript
   puri.
 
@@ -259,8 +270,17 @@ git push origin main
 ```
 
 GitHub Pages rebuilds automatically in one or two minutes. If you change HTML,
-CSS, or JavaScript, first bump `VERSION` in `sw.js` and the same number in the
-`?v=` URLs in `index.html`, so phones fetch the new files.
+CSS, or JavaScript, follow this order:
+
+1. bump `VERSIONE_APP` in `js/app.js` and `VERSION` in `sw.js`
+   (for example `1.1.1` → `1.1.2`);
+2. update the same number in the `?v=` URLs in `index.html` and
+   `privacy.html`;
+3. add an entry to [`CHANGELOG.md`](CHANGELOG.md) describing the changes;
+4. run the tests and publish.
+
+This makes phones fetch the new files and tells repository readers what
+changed.
 
 ### Structure
 
@@ -279,6 +299,7 @@ CSS, or JavaScript, first bump `VERSION` in `sw.js` and the same number in the
 | `tests/` | Rules and statistics tests |
 | `tools/make-icons.py` | Regenerate icons with Pillow |
 | `PRIVACY.md` | Markdown source of the privacy notice |
+| `CHANGELOG.md` | Bilingual release notes |
 | `_config.yml`, `.editorconfig` | Site configuration and code style |
 | `robots.txt` | Search engine rules |
 | `GUIDA.md`, `SPEC.md`, `tasks/` | User guide, specification, and plan |
@@ -291,8 +312,10 @@ CSS, or JavaScript, first bump `VERSION` in `sw.js` and the same number in the
   other wins.
 - Statistics count only `finita` games with a valid outcome; abandoned and
   in-progress games are excluded.
-- When publishing a change, bump `VERSION` in `sw.js` and the same number in
-  the `?v=` URLs in `index.html`: this makes phones fetch the new files.
+- When publishing a change, bump `VERSIONE_APP` in `js/app.js` and `VERSION`
+  in `sw.js` (`1.1.1` → `1.1.2`), update the `?v=` URLs in `index.html` and
+  `privacy.html`, and add an entry to `CHANGELOG.md`: this makes phones fetch
+  the new files.
 - No framework, no build step, no dependencies: plain HTML, CSS, and
   JavaScript.
 

@@ -59,8 +59,12 @@ Stato: **completato il 7 dicembre 2026** (restyling e statistiche compresi).
     come sorgente Markdown.
   - `_config.yml`, `.editorconfig`, `.gitignore`; repository GitHub e
     GitHub Pages collegati.
-  - Service worker `v8`, privacy nella cache offline e navigazione offline
+- [x] T19 Versioni e note di versione
+  - `VERSIONE_APP` e `VERSION` allineati a `1.1.1`; a ogni modifica si
+    incrementa l'ultimo numero.
+  - Service worker `v1.1.1`, privacy nella cache offline e navigazione offline
     corretta: aprire l'informativa non sovrascrive più `index.html`.
+  - `CHANGELOG.md` bilingue; procedure aggiornate in README e GUIDA.
 
 ## Verifiche fatte
 - [x] Partita completa nel browser: nomi, foto, mani, penalità, mazziere,

@@ -15,6 +15,7 @@ timezone: Europe/Rome
 exclude:
   - README.md
   - PRIVACY.md
+  - CHANGELOG.md
   - GUIDA.md
   - SPEC.md
   - tasks
