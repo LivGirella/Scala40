@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy — Scala 40</title>
+  <meta name="description" content="Informativa sulla privacy di Scala 40: nessun account, nessun server dell'app, dati solo sul dispositivo. Privacy notice in Italian and English.">
+  <meta name="theme-color" content="#dae6ea">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css?v=8">
+
+  <style>
+    .legale {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding:
+        calc(env(safe-area-inset-top) + 34px)
+        22px
+        calc(env(safe-area-inset-bottom) + 56px);
+    }
+
+    .legale .torna {
+      display: inline-block;
+      margin-bottom: 26px;
+      color: var(--salvia-scura);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .legale .torna:hover { color: var(--inchiostro); }
+
+    .legale h1 {
+      margin: 8px 0 14px;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 8vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -.01em;
+    }
+
+    .legale h2 {
+      margin: 2.4rem 0 .55rem;
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 4.5vw, 1.8rem);
+      line-height: 1.2;
+    }
+
+    .legale h3 {
+      margin: 1.5rem 0 .4rem;
+      font-size: 1rem;
+    }
+
+    .legale p,
+    .legale li {
+      color: var(--inchiostro-2);
+    }
+
+    .legale strong { color: var(--inchiostro); }
+
+    .legale a {
+      color: var(--salvia-scura);
+      text-underline-offset: 3px;
+    }
+
+    .legale a:hover { color: var(--inchiostro); }
+
+    .legale .sommario {
+      max-width: 62ch;
+      font-size: 1.05rem;
+    }
+
+    .legale .aggiornamento {
+      margin: 0;
+      color: var(--inchiostro-3);
+      font-size: .88rem;
+    }
+
+    .legale .lingue {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 8px;
+    }
+
+    .legale .lingue a {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--linea-forte);
+      border-radius: 999px;
+      background: rgba(251, 250, 244, .75);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .legale .lingue a:hover { background: var(--carta); }
+
+    .legale section { scroll-margin-top: 18px; }
+
+    .legale .riquadro {
+      margin: 1.1rem 0;
+      padding: 16px 18px;
+      border: 1px solid var(--linea);
+      border-radius: 18px;
+      background: rgba(251, 250, 244, .8);
+      box-shadow: var(--ombra-piccola);
+    }
+
+    .legale .riquadro p:first-child { margin-top: 0; }
+    .legale .riquadro p:last-child { margin-bottom: 0; }
+
+    .legale ul { padding-left: 1.25rem; }
+    .legale li { margin: .35rem 0; }
+
+    .legale .piede {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--linea);
+      color: var(--inchiostro-3);
+      font-size: .9rem;
+    }
+
+    .legale :focus-visible {
+      outline: 3px solid var(--arancio-scuro);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 420px) {
+      .legale {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <div class="angoli" aria-hidden="true">
+      <span class="angolo angolo-cuori">♥</span>
+      <span class="angolo angolo-picche">♠</span>
+      <span class="angolo angolo-fiori">♣</span>
+      <span class="angolo angolo-quadri">♦</span>
+    </div>
+
+    <main class="legale">
+      <a class="torna" href="./">← Torna a Scala 40</a>
+
+      <p class="occhiello">Informativa sulla privacy · Privacy notice</p>
+      <h1>Privacy</h1>
+      <p class="sommario">
+        Scala 40 non ha account, non ha un server dell'app e non manda i dati
+        da nessuna parte: nomi, foto e partite restano sul tuo dispositivo.
+        / Scala 40 has no account, no app server, and never sends your data
+        anywhere: names, photos, and games stay on your device.
+      </p>
+      <p class="aggiornamento">
+        Ultimo aggiornamento / Last updated: 7 dicembre 2026 · Versione / Version 1.0
+      </p>
+
+      <nav class="lingue" aria-label="Lingue / Languages">
+        <a href="#italiano" lang="it">Italiano</a>
+        <a href="#english" lang="en">English</a>
+      </nav>
+
+      <!-- ---------------------------------------------------------
+           Italiano
+           --------------------------------------------------------- -->
+      <section id="italiano" lang="it">
+        <h2>Italiano</h2>
+
+        <h3>1. Titolare del trattamento</h3>
+        <p>
+          Il titolare del trattamento per <strong>questo sito</strong> e per i
+          suoi dati tecnici di connessione è il gestore del repository GitHub
+          <a href="https://github.com/LivGirella/Scala40" rel="noopener">LivGirella/Scala40</a>.
+        </p>
+        <p>
+          Per i <strong>dati inseriti nell'app</strong>, il trattamento avviene
+          esclusivamente sul dispositivo dell'utente: il gestore non riceve,
+          non conserva e non ha accesso a nomi, foto, punteggi, mani o
+          cronologia.
+        </p>
+        <p>
+          Per richieste relative a questa informativa, apri una
+          <a href="https://github.com/LivGirella/Scala40/issues/new" rel="noopener">Issue</a>
+          sul repository <strong>senza inserire dati personali</strong> e chiedi
+          un canale privato.
+        </p>
+
+        <h3>2. Dati inseriti nell'app</h3>
+        <p>L'app può contenere:</p>
+        <ul>
+          <li>nomi dei giocatori (testo libero, massimo 20 caratteri);</li>
+          <li>avatar (emoji o foto);</li>
+          <li>punteggi, mani, mazziere, cronologia e impostazioni.</li>
+        </ul>
+        <p>
+          <strong>Dove:</strong> IndexedDB e localStorage del browser, sul
+          dispositivo dell'utente.
+        </p>
+        <p>
+          <strong>Trasmissione:</strong> nessuna. L'app non invia questi dati a
+          server, API, servizi di analytics o terzi. Le foto vengono
+          ridimensionate e salvate localmente come data URL.
+        </p>
+        <p>
+          <strong>Base giuridica:</strong> l'app è uno strumento locale; il
+          trattamento è effettuato dall'utente sul proprio dispositivo. Il
+          gestore non effettua alcun trattamento dei dati inseriti.
+        </p>
+        <p>
+          <strong>Altre persone:</strong> se inserisci il nome o la foto di
+          un'altra persona, assicurati di avere il diritto di farlo. Quei dati
+          restano comunque sul tuo dispositivo e non vengono trasmessi al
+          gestore.
+        </p>
+
+        <h3>3. Dati tecnici del sito</h3>
+        <p>
+          Il sito è ospitato su <strong>GitHub Pages</strong> (GitHub, Inc.,
+          parte di Microsoft). Per erogare il servizio e proteggerlo, GitHub
+          può registrare dati tecnici come indirizzo IP, user agent, URL
+          richiesto, data e ora e altri dati di connessione. Tali dati sono
+          trattati secondo l'<a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">informativa
+          privacy di GitHub</a> e le garanzie previste per i trasferimenti
+          internazionali. Il gestore dell'app non riceve questi log e non li
+          usa per profilazione.
+        </p>
+        <p>
+          Per la parte trattata da GitHub, il riferimento è l'interesse
+          legittimo alla sicurezza e al funzionamento del sito (art. 6, par. 1,
+          lett. f, GDPR).
+        </p>
+
+        <h3>4. Cookie, analytics e servizi esterni</h3>
+        <ul>
+          <li>L'app <strong>non usa cookie</strong>, analytics, pixel,
+            pubblicità o profilazione.</li>
+          <li>L'app non carica font, CDN o altri servizi esterni.</li>
+          <li>L'unico collegamento esterno è <strong>Wikipedia</strong>
+            (Wikimedia), aperto solo se l'utente lo tocca. Da quel momento si
+            applica l'<a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">informativa
+            privacy di Wikimedia</a>.</li>
+        </ul>
+
+        <h3>5. Conservazione</h3>
+        <ul>
+          <li><strong>Dati dell'app:</strong> sul dispositivo fino a quando
+            l'utente li cancella (eliminazione delle partite, cancellazione dei
+            dati del browser, disinstallazione). I backup JSON restano dove
+            l'utente li salva.</li>
+          <li><strong>Log tecnici di GitHub Pages:</strong> secondo i tempi e
+            le modalità indicati da GitHub.</li>
+        </ul>
+
+        <h3>6. Diritti dell'interessato</h3>
+        <p>
+          Se il GDPR si applica, hai diritto di accesso, rettifica,
+          cancellazione, limitazione del trattamento, portabilità, opposizione
+          e di proporre reclamo a un'autorità di controllo. In Italia
+          l'autorità è il <strong>Garante per la protezione dei dati
+          personali</strong> (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).
+        </p>
+        <ul>
+          <li><strong>Dati dell'app:</strong> puoi esercitare questi diritti
+            direttamente nell'app (rinomina i giocatori, elimina le partite,
+            esporta o importa il backup, cancella i dati del browser). Il
+            gestore non possiede una copia di questi dati.</li>
+          <li><strong>Log di GitHub Pages:</strong> rivolgiti a GitHub secondo
+            la sua informativa.</li>
+          <li><strong>Altre richieste:</strong> apri una Issue senza dati
+            personali e chiedi un contatto privato.</li>
+        </ul>
+
+        <h3>7. Minori</h3>
+        <p>
+          L'app non richiede account e non raccoglie dati. I dati inseriti
+          restano sul dispositivo. Non è previsto un trattamento di dati di
+          minori da parte del gestore.
+        </p>
+
+        <h3>8. Backup</h3>
+        <p>
+          I backup JSON possono contenere nomi, foto e partite. Sono creati e
+          conservati dall'utente: vanno tenuti in un luogo sicuro e cancellati
+          quando non servono più.
+        </p>
+
+        <h3>9. Modifiche</h3>
+        <p>
+          Questa informativa può essere aggiornata. La data e la versione in
+          cima indicano l'ultima modifica. Le modifiche sostanziali saranno
+          indicate nel repository.
+        </p>
+
+        <h3>10. Nota</h3>
+        <p>
+          Questa informativa riguarda l'app e il sito. Per i servizi di terzi
+          (GitHub, Wikimedia) valgono le rispettive informative.
+        </p>
+      </section>
+
+      <!-- ---------------------------------------------------------
+           English
+           --------------------------------------------------------- -->
+      <section id="english" lang="en">
+        <h2>English</h2>
+
+        <h3>1. Data controller</h3>
+        <p>
+          The data controller for <strong>this website</strong> and its
+          technical connection data is the maintainer of the GitHub repository
+          <a href="https://github.com/LivGirella/Scala40" rel="noopener">LivGirella/Scala40</a>.
+        </p>
+        <p>
+          For <strong>data entered in the app</strong>, processing takes place
+          exclusively on the user's device: the maintainer does not receive,
+          store, or have access to names, photos, scores, hands, or history.
+        </p>
+        <p>
+          For requests about this notice, open an
+          <a href="https://github.com/LivGirella/Scala40/issues/new" rel="noopener">Issue</a>
+          in the repository <strong>without including personal data</strong>
+          and ask for a private channel.
+        </p>
+
+        <h3>2. Data entered in the app</h3>
+        <p>The app may contain:</p>
+        <ul>
+          <li>player names (free text, up to 20 characters);</li>
+          <li>avatars (emoji or photos);</li>
+          <li>scores, hands, dealer, history, and settings.</li>
+        </ul>
+        <p>
+          <strong>Where:</strong> the browser's IndexedDB and localStorage, on
+          the user's device.
+        </p>
+        <p>
+          <strong>Transmission:</strong> none. The app does not send this data
+          to servers, APIs, analytics services, or third parties. Photos are
+          resized and stored locally as data URLs.
+        </p>
+        <p>
+          <strong>Legal basis:</strong> the app is a local tool; processing is
+          carried out by the user on their own device. The maintainer does not
+          process the data entered.
+        </p>
+        <p>
+          <strong>Other people:</strong> if you enter another person's name or
+          photo, make sure you have the right to do so. That data still stays
+          on your device and is not sent to the maintainer.
+        </p>
+
+        <h3>3. Website technical data</h3>
+        <p>
+          The site is hosted on <strong>GitHub Pages</strong> (GitHub, Inc.,
+          part of Microsoft). To provide and protect the service, GitHub may
+          log technical data such as IP address, user agent, requested URL,
+          date and time, and other connection data. This data is processed
+          under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub's
+          privacy statement</a> and its safeguards for international transfers.
+          The app maintainer does not receive these logs and does not use them
+          for profiling.
+        </p>
+        <p>
+          For the part processed by GitHub, the legal basis is the legitimate
+          interest in the security and operation of the site (Art. 6(1)(f)
+          GDPR).
+        </p>
+
+        <h3>4. Cookies, analytics, and external services</h3>
+        <ul>
+          <li>The app <strong>does not use cookies</strong>, analytics,
+            pixels, advertising, or profiling.</li>
+          <li>The app does not load fonts, CDNs, or other external services.</li>
+          <li>The only external link is <strong>Wikipedia</strong>
+            (Wikimedia), opened only if the user taps it. From that point,
+            <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">Wikimedia's
+            privacy policy</a> applies.</li>
+        </ul>
+
+        <h3>5. Retention</h3>
+        <ul>
+          <li><strong>App data:</strong> on the device until the user deletes
+            it (deleting games, clearing browser data, uninstalling). JSON
+            backups remain wherever the user saves them.</li>
+          <li><strong>GitHub Pages technical logs:</strong> according to
+            GitHub's terms and retention periods.</li>
+        </ul>
+
+        <h3>6. Data subject rights</h3>
+        <p>
+          Where the GDPR applies, you have the right to access, rectification,
+          erasure, restriction of processing, portability, objection, and to
+          lodge a complaint with a supervisory authority. In Italy, the
+          authority is the <strong>Garante per la protezione dei dati
+          personali</strong> (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).
+        </p>
+        <ul>
+          <li><strong>App data:</strong> you can exercise these rights
+            directly in the app (rename players, delete games, export or
+            import the backup, clear browser data). The maintainer does not
+            hold a copy of this data.</li>
+          <li><strong>GitHub Pages logs:</strong> contact GitHub under its
+            privacy statement.</li>
+          <li><strong>Other requests:</strong> open an Issue without personal
+            data and ask for a private contact channel.</li>
+        </ul>
+
+        <h3>7. Children</h3>
+        <p>
+          The app does not require an account and does not collect data. Data
+          entered remains on the device. The maintainer does not intentionally
+          process children's data.
+        </p>
+
+        <h3>8. Backups</h3>
+        <p>
+          JSON backups may contain names, photos, and games. They are created
+          and stored by the user: keep them in a safe place and delete them
+          when no longer needed.
+        </p>
+
+        <h3>9. Changes</h3>
+        <p>
+          This notice may be updated. The date and version at the top indicate
+          the last change. Material changes will be announced in the
+          repository.
+        </p>
+
+        <h3>10. Note</h3>
+        <p>
+          This notice covers the app and the website. Third-party services
+          (GitHub, Wikimedia) are governed by their own privacy statements.
+        </p>
+      </section>
+
+      <footer class="piede">
+        <p>
+          <a href="./">Scala 40</a> ·
+          <a href="https://github.com/LivGirella/Scala40" rel="noopener">Repository</a> ·
+          <a href="https://github.com/LivGirella/Scala40/blob/main/PRIVACY.md" rel="noopener">Sorgente Markdown</a>
+        </p>
+        <p>
+          Questa pagina non usa cookie, analytics o risorse esterne. /
+          This page uses no cookies, analytics, or external assets.
+        </p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

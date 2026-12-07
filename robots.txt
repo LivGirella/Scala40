@@ -1,0 +1,4 @@
+# Scala 40 — sito pubblico.
+# I documenti di sviluppo non vengono pubblicati: vedi _config.yml.
+User-agent: *
+Allow: /

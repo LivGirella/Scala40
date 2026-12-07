@@ -1,17 +1,18 @@
 /* ---------------------------------------------------------------
    Service worker: tiene una copia dell'app per l'uso offline.
    Quando pubblichi una modifica, alza VERSION di uno (per esempio
-   da v7 a v8) e metti lo stesso numero nei link ?v= di index.html:
+   da v8 a v9) e metti lo stesso numero nei link ?v= di index.html:
    così i telefoni scaricano davvero il CSS e il JavaScript nuovi.
    ---------------------------------------------------------------- */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = `scala40-${VERSION}`;
 
 const FILE_BASE = [
   './',
   './index.html',
-  './css/style.css?v=7',
-  './js/app.js?v=7',
+  './privacy.html',
+  './css/style.css?v=8',
+  './js/app.js?v=8',
   './js/regole.mjs',
   './js/statistiche.mjs',
   './js/archivio.js',
@@ -57,11 +58,17 @@ self.addEventListener('fetch', (evento) => {
     evento.respondWith(
       fetch(req)
         .then((res) => {
-          const copia = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copia));
+          // Aggiorna la copia dell'app solo quando si apre la pagina
+          // principale: aprire privacy.html non deve sovrascrivere
+          // index.html nella cache.
+          const percorso = new URL(req.url).pathname;
+          if (percorso.endsWith('/') || percorso.endsWith('/index.html')) {
+            const copia = res.clone();
+            caches.open(CACHE).then((c) => c.put('./index.html', copia));
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req).then((trovato) => trovato || caches.match('./index.html')))
     );
     return;
   }

@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------
+# Scala 40 — configurazione del sito GitHub Pages (Jekyll)
+# Il sito è una PWA statica: nessun tema, nessun plugin, nessuna
+# risorsa esterna. Queste impostazioni descrivono il sito e tengono
+# fuori dalla pubblicazione i file di sviluppo.
+# ---------------------------------------------------------------
+
+title: "Scala 40 — Segnapunti"
+description: "Segnapunti offline per Scala 40 in due. Offline two-player Scala 40 scorekeeper."
+lang: it
+timezone: Europe/Rome
+
+# I documenti di sviluppo restano nel repository GitHub, ma non
+# diventano pagine del sito pubblicato.
+exclude:
+  - README.md
+  - PRIVACY.md
+  - GUIDA.md
+  - SPEC.md
+  - tasks
+  - tests
+  - tools
+  - .editorconfig
+  - .gitignore
