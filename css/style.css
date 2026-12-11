@@ -140,6 +140,13 @@ body {
   gap: 12px;
 }
 
+.marchio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
 .marchio h1 {
   margin: 0;
   font-family: var(--serif);
@@ -158,6 +165,48 @@ body {
   border-radius: 50%;
   background: var(--arancio);
   vertical-align: baseline;
+}
+
+/* Selettore della lingua: due bandiere, sempre a portata di pollice. */
+.scelta-lingua {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(251, 250, 244, .72);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 1px 2px rgba(38, 60, 66, .05);
+  backdrop-filter: blur(10px);
+}
+
+.scelta-lingua button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 9px 0 8px;
+  border-radius: 999px;
+  color: var(--inchiostro-2);
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  transition: background .15s ease, color .15s ease;
+}
+
+.scelta-lingua button[aria-pressed="true"] {
+  background: var(--inchiostro);
+  color: var(--carta);
+}
+
+.scelta-lingua button:not([aria-pressed="true"]):hover { background: rgba(255, 255, 255, .75); }
+
+.bandiera {
+  width: 17px;
+  height: 11px;
+  flex: none;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(38, 60, 66, .16);
 }
 
 .azioni {
@@ -246,6 +295,21 @@ button:disabled { cursor: not-allowed; opacity: .42; }
 .primario:hover { filter: brightness(1.035); }
 .primario:active { transform: translateY(1px) scale(.995); }
 .primario.grande { width: 100%; min-height: 62px; font-size: 1.08rem; }
+
+/* Il via della prima partita: un quadrato pieno, al centro. */
+.primario.quadrato {
+  display: grid;
+  place-items: center;
+  width: 168px;
+  max-width: 168px;
+  min-height: 0;
+  height: 168px;
+  padding: 16px;
+  border-radius: 30px;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
 
 .secondario {
   min-height: 50px;
@@ -377,11 +441,7 @@ button:disabled { cursor: not-allowed; opacity: .42; }
   margin: 0 auto;
 }
 
-.benvenuto-nota {
-  margin: 16px auto 0 !important;
-  font-size: .76rem !important;
-  color: var(--inchiostro-3) !important;
-}
+.benvenuto .primario.quadrato { max-width: 168px; }
 
 .ultima-partita {
   margin: -10px auto 20px !important;
@@ -750,6 +810,8 @@ button:disabled { cursor: not-allowed; opacity: .42; }
 }
 
 .bottone-testo {
+  display: inline-flex;
+  align-items: center;
   min-height: 40px;
   padding: 0 2px;
   border-radius: 0;
@@ -933,6 +995,20 @@ button:disabled { cursor: not-allowed; opacity: .42; }
   background: #fffefa;
   color: var(--inchiostro);
   box-shadow: 0 2px 8px rgba(38, 60, 66, .1);
+}
+
+/* Variante a due scelte (la lingua), con bandiera e nome. */
+.segmento.due { grid-template-columns: repeat(2, 1fr); }
+
+.segmento.due button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 /* --- Interruttori --------------------------------------------- */
@@ -1324,6 +1400,23 @@ button:disabled { cursor: not-allowed; opacity: .42; }
   gap: 8px;
   text-decoration: none;
 }
+
+/* La privacy in due righe: una frase e il link al testo lungo. */
+.link-privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  min-height: 32px;
+  color: var(--inchiostro);
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--linea-forte);
+}
+
+.link-privacy:hover { color: var(--arancio-scuro); text-decoration-color: var(--arancio-scuro); }
 
 /* --- Statistiche ---------------------------------------------- */
 .statistiche {

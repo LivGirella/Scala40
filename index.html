@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./css/style.css?v=1.1.2">
+  <link rel="stylesheet" href="./css/style.css?v=1.1.3">
 
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,14 +30,34 @@
       <header class="testata">
         <div class="marchio">
           <h1>Scala 40</h1>
+          <div class="scelta-lingua" role="group" data-i18n-aria="lingua.etichetta">
+            <button type="button" data-lingua="it" aria-pressed="true" data-i18n-title="lingua.italiano">
+              <svg class="bandiera" viewBox="0 0 3 2" aria-hidden="true" focusable="false">
+                <rect width="1" height="2" fill="#009246"/>
+                <rect x="1" width="1" height="2" fill="#f7f5ec"/>
+                <rect x="2" width="1" height="2" fill="#ce2b37"/>
+              </svg>
+              <span>IT</span>
+            </button>
+            <button type="button" data-lingua="en" aria-pressed="false" data-i18n-title="lingua.inglese">
+              <svg class="bandiera" viewBox="0 0 60 30" aria-hidden="true" focusable="false">
+                <rect width="60" height="30" fill="#012169"/>
+                <path d="M0 0l60 30m0-30L0 30" stroke="#ffffff" stroke-width="6"/>
+                <path d="M0 0l60 30m0-30L0 30" stroke="#c8102e" stroke-width="2"/>
+                <path d="M30 0v30M0 15h60" stroke="#ffffff" stroke-width="10"/>
+                <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>
+              </svg>
+              <span>EN</span>
+            </button>
+          </div>
         </div>
         <div class="azioni">
-          <button id="apri-statistiche" class="icona" type="button" aria-label="Statistiche" title="Statistiche" aria-pressed="false">
+          <button id="apri-statistiche" class="icona" type="button" data-i18n-aria="aria.statistiche" data-i18n-title="aria.statistiche" aria-pressed="false">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
               <path d="M5 20V11M12 20V4M19 20v-6"/>
             </svg>
           </button>
-          <button id="interruttore-suoni" class="icona" type="button" aria-label="Spegni i suoni" title="Suoni">
+          <button id="interruttore-suoni" class="icona" type="button" data-i18n-aria="aria.suoni.spegni" data-i18n-title="titolo.suoni">
             <svg class="icona-volume" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/>
               <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>
@@ -47,7 +67,7 @@
               <path d="m16 9.5 5 5m0-5-5 5"/>
             </svg>
           </button>
-          <button id="apri-impostazioni" class="icona" type="button" aria-label="Impostazioni" title="Impostazioni">
+          <button id="apri-impostazioni" class="icona" type="button" data-i18n-aria="aria.impostazioni" data-i18n-title="aria.impostazioni">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3.2"/>
               <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.96 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 8.9c.14.45.54.78 1 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>
@@ -56,15 +76,9 @@
         </div>
       </header>
 
-      <p id="suggerimento-ios" class="avviso" hidden>
-        Per installarla: tocca <strong>Condividi</strong> in Safari, poi
-        <strong>Aggiungi alla schermata Home</strong>.
-      </p>
+      <p id="suggerimento-ios" class="avviso" data-i18n-html="avviso.ios" hidden></p>
 
-      <p id="avviso-file" class="avviso avviso-errore" hidden>
-        Stai aprendo il file con doppio clic. Per farla funzionare serve un
-        indirizzo web: leggi <strong>GUIDA.md</strong>, punto 3.
-      </p>
+      <p id="avviso-file" class="avviso avviso-errore" data-i18n-html="avviso.file" hidden></p>
 
       <main>
         <section id="benvenuto" class="benvenuto" hidden>
@@ -72,23 +86,18 @@
             <span class="carta-finta carta-1">A<span>♠</span></span>
             <span class="carta-finta carta-2">7<span>♥</span></span>
           </div>
-          <h2>Pronti a giocare?</h2>
-          <p>
-            Segnate le mani, scoprite chi è il mazziere e quanto manca alla
-            soglia. Anche fra una settimana, da dove eravate.
-          </p>
+          <h2 data-i18n="benvenuto.titolo">Pronti a giocare?</h2>
           <p id="ultima-partita" class="ultima-partita" hidden></p>
-          <button id="inizia" class="primario grande" type="button">Inizia una partita</button>
+          <button id="inizia" class="primario quadrato" type="button" data-i18n="benvenuto.inizia">Inizia una partita</button>
           <button id="statistiche-benvenuto" class="testo-freccia" type="button" hidden>
-            Guarda le statistiche <span aria-hidden="true">→</span>
+            <span data-i18n="benvenuto.statistiche">Guarda le statistiche</span> <span aria-hidden="true">→</span>
           </button>
-          <p class="benvenuto-nota">Tutto resta sul tuo telefono. Nessun account, nessun server.</p>
           <a class="nota-link" href="https://it.wikipedia.org/wiki/Scala_40" target="_blank" rel="noopener noreferrer">
-            Come si gioca? Le regole su Wikipedia <span aria-hidden="true">↗</span>
+            <span data-i18n="benvenuto.regole">regole del gioco</span> <span aria-hidden="true">↗</span>
           </a>
         </section>
 
-        <section id="gioco" class="gioco" aria-label="Partita in corso" hidden>
+        <section id="gioco" class="gioco" data-i18n-aria="gioco.aria" hidden>
           <div id="banda-esito" class="banda-esito" hidden></div>
 
           <div id="giocatori" class="giocatori"></div>
@@ -99,79 +108,79 @@
           </div>
 
           <div class="comandi">
-            <button id="segna-mano" class="primario grande" type="button">Segna la mano</button>
-            <button id="nuova-partita" class="primario grande" type="button" hidden>Nuova partita</button>
-            <button id="annulla-mano" class="secondario" type="button" disabled>Annulla ultima mano</button>
+            <button id="segna-mano" class="primario grande" type="button" data-i18n="gioco.segna">Segna la mano</button>
+            <button id="nuova-partita" class="primario grande" type="button" data-i18n="gioco.nuova" hidden>Nuova partita</button>
+            <button id="annulla-mano" class="secondario" type="button" data-i18n="gioco.annulla" disabled>Annulla ultima mano</button>
           </div>
         </section>
 
         <section id="sezione-storico" class="storico-sezione" aria-labelledby="titolo-storico" hidden>
           <button id="mostra-storico" class="intestazione-storico" type="button" aria-expanded="false" aria-controls="storico">
-            <span id="titolo-storico">Mani giocate <span id="conteggio-mani" class="conteggio">0</span></span>
+            <span id="titolo-storico"><span data-i18n="storico.titolo">Mani giocate</span> <span id="conteggio-mani" class="conteggio">0</span></span>
             <span id="freccia-storico" class="freccia" aria-hidden="true">▾</span>
           </button>
           <ol id="storico" class="storico" hidden></ol>
-          <p id="storico-vuoto" class="vuoto">Ancora nessuna mano. La prima è la più emozionante.</p>
+          <p id="storico-vuoto" class="vuoto" data-i18n="storico.vuoto">Ancora nessuna mano. La prima è la più emozionante.</p>
         </section>
 
         <section id="statistiche" class="statistiche" aria-labelledby="titolo-statistiche" hidden>
           <header class="stat-testa">
-            <button id="torna-tavolo" class="indietro" type="button" aria-label="Torna al tavolo">
+            <button id="torna-tavolo" class="indietro" type="button" aria-label="Torna al tavolo" data-i18n-aria="esito.torna">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 12H5M11 18l-6-6 6-6"/>
               </svg>
             </button>
             <div class="stat-testa-testi">
-              <p class="occhiello">Il bilancio</p>
-              <h2 id="titolo-statistiche">Statistiche</h2>
+              <p class="occhiello" data-i18n="stat.occhiello">Il bilancio</p>
+              <h2 id="titolo-statistiche" data-i18n="stat.titolo">Statistiche</h2>
             </div>
-            <span class="stat-filtro">Solo partite finite</span>
+            <span class="stat-filtro" data-i18n="stat.filtro">Solo partite finite</span>
           </header>
 
           <div id="stat-vuoto" class="stat-vuoto" hidden>
             <div class="stat-vuoto-carte" aria-hidden="true">
               <span>♥</span><span>♠</span><span>♦</span>
             </div>
-            <h3>La classifica si apre a fine partita</h3>
-            <p>
+            <h3 data-i18n="stat.vuoto.titolo">La classifica si apre a fine partita</h3>
+            <p data-i18n="stat.vuoto.testo">
               Appena una partita arriva alla soglia, qui compaiono vittorie,
               distacchi e record. Le partite interrotte restano fuori dai conti.
             </p>
-            <button id="stat-vuoto-tavolo" class="primario" type="button">Torna al tavolo</button>
+            <button id="stat-vuoto-tavolo" class="primario" type="button" data-i18n="stat.vuoto.torna">Torna al tavolo</button>
           </div>
 
           <div id="stat-contenuto" hidden>
             <div class="stat-riepilogo">
               <div class="stat-dato">
                 <span id="stat-partite" class="stat-numero">0</span>
-                <small>Partite finite</small>
+                <small data-i18n="stat.riepilogo.partite">Partite finite</small>
               </div>
               <div class="stat-dato">
                 <span id="stat-mani" class="stat-numero">0</span>
-                <small>Mani giocate</small>
+                <small data-i18n="stat.riepilogo.mani">Mani giocate</small>
               </div>
               <div class="stat-dato">
                 <span id="stat-distacco-medio" class="stat-numero">0</span>
-                <small>Distacco medio</small>
+                <small data-i18n="stat.riepilogo.distacco">Distacco medio</small>
               </div>
               <div class="stat-dato">
                 <span id="stat-interrotte" class="stat-numero">0</span>
-                <small>Partite interrotte</small>
+                <small data-i18n="stat.riepilogo.interrotte">Partite interrotte</small>
               </div>
             </div>
 
             <section class="stat-blocco" aria-labelledby="titolo-vittorie">
               <div class="stat-blocco-testa">
-                <h3 id="titolo-vittorie">Vittorie e sconfitte</h3>
-                <p>Percentuali sulle partite finite</p>
+                <h3 id="titolo-vittorie" data-i18n="stat.vittorie.titolo">Vittorie e sconfitte</h3>
+                <p data-i18n="stat.vittorie.nota">Percentuali sulle partite finite</p>
               </div>
               <div id="stat-giocatori" class="stat-giocatori"></div>
             </section>
 
             <section class="stat-blocco" aria-labelledby="titolo-distacco">
               <div class="stat-blocco-testa">
-                <h3 id="titolo-distacco">Il distacco</h3>
-                <p>Quanto hanno separato i due punteggi</p>
+                <h3 id="titolo-distacco" data-i18n="stat.distacco.titolo">Il distacco</h3>
+                <p data-i18n="stat.distacco.nota">Quanto hanno separato i due punteggi</p>
               </div>
               <div id="stat-distacco-sintesi" class="stat-sintesi"></div>
               <div id="stat-distacchi" class="stat-distacchi"></div>
@@ -180,19 +189,19 @@
 
             <section class="stat-blocco" aria-labelledby="titolo-classifica">
               <div class="stat-blocco-testa">
-                <h3 id="titolo-classifica">Classifica</h3>
-                <p id="stat-classifica-nota">Per percentuale di vittorie</p>
+                <h3 id="titolo-classifica" data-i18n="stat.classifica.titolo">Classifica</h3>
+                <p id="stat-classifica-nota" data-i18n="stat.classifica.nota">Per percentuale di vittorie</p>
               </div>
               <div class="stat-tabella-wrap">
                 <table class="stat-tabella">
                   <thead>
                     <tr>
                       <th scope="col">#</th>
-                      <th scope="col">Giocatore</th>
-                      <th scope="col">Partite</th>
-                      <th scope="col">V</th>
-                      <th scope="col">S</th>
-                      <th scope="col">P</th>
+                      <th scope="col" data-i18n="stat.tabella.giocatore">Giocatore</th>
+                      <th scope="col" data-i18n="stat.tabella.partite">Partite</th>
+                      <th scope="col" data-i18n="stat.sigla.v">V</th>
+                      <th scope="col" data-i18n="stat.sigla.s">S</th>
+                      <th scope="col" data-i18n="stat.sigla.p">P</th>
                       <th scope="col">%</th>
                     </tr>
                   </thead>
@@ -203,44 +212,45 @@
 
             <section class="stat-blocco" aria-labelledby="titolo-record">
               <div class="stat-blocco-testa">
-                <h3 id="titolo-record">Record del tavolo</h3>
-                <p>Le partite che restano in memoria</p>
+                <h3 id="titolo-record" data-i18n="stat.record.titolo">Record del tavolo</h3>
+                <p data-i18n="stat.record.nota">Le partite che restano in memoria</p>
               </div>
               <div id="stat-record" class="stat-record"></div>
             </section>
 
             <details class="stat-metodo">
-              <summary>Come contano queste statistiche</summary>
+              <summary data-i18n="stat.metodo.titolo">Come contano queste statistiche</summary>
               <div>
-                <p>
+                <p data-i18n-html="stat.metodo.p1">
                   Entrano nei conti solo le partite <strong>finite</strong>:
                   quelle in cui almeno un giocatore ha raggiunto la soglia.
                   Le partite interrotte e quelle ancora in corso restano fuori.
                 </p>
-                <p>
+                <p data-i18n-html="stat.metodo.p2">
                   I giocatori sono riconosciuti dal nome: “Anna”, “anna” e
                   “ Anna ” sono la stessa persona. La percentuale è
                   <strong>vittorie ÷ partite finite</strong>, arrotondata.
                   La classifica ordina prima la percentuale, poi il numero di vittorie.
                 </p>
-                <p>
+                <p data-i18n-html="stat.metodo.p3">
                   Il distacco è la differenza assoluta fra i due punteggi finali.
                   Il migliore è chi guida la classifica; l'ultimo è chi la chiude.
                 </p>
               </div>
             </details>
 
-            <p class="stat-privacy">Tutto calcolato sul telefono. Nessun dato esce da qui.</p>
+            <p class="stat-privacy" data-i18n="stat.privacy">Tutto calcolato sul telefono. Nessun dato esce da qui.</p>
           </div>
         </section>
       </main>
 
       <footer class="piede">
-        <button id="statistiche-piede" class="bottone-testo" type="button">Statistiche</button>
-        <button id="esporta" class="bottone-testo" type="button">Esporta backup</button>
-        <button id="importa" class="bottone-testo" type="button">Importa backup</button>
+        <button id="statistiche-piede" class="bottone-testo" type="button" data-i18n="piede.statistiche">Statistiche</button>
+        <button id="esporta" class="bottone-testo" type="button" data-i18n="piede.esporta">Esporta backup</button>
+        <button id="importa" class="bottone-testo" type="button" data-i18n="piede.importa">Importa backup</button>
+        <a class="bottone-testo" href="./privacy.html" data-i18n="piede.privacy">Privacy</a>
         <input id="file" type="file" accept="application/json,.json" hidden>
-        <p class="versione">v<span id="versione">1</span></p>
+        <p class="versione"><span data-i18n="piede.versione">Versione</span> <span id="versione">1</span></p>
       </footer>
     </div>
   </div>
@@ -254,39 +264,39 @@
     <form id="form-inizio" class="foglio-contenuto">
       <header class="foglio-testa">
         <div>
-          <p class="occhiello">Nuova partita</p>
-          <h2 id="titolo-inizio">Chi gioca?</h2>
+          <p class="occhiello" data-i18n="inizio.occhiello">Nuova partita</p>
+          <h2 id="titolo-inizio" data-i18n="inizio.titolo">Chi gioca?</h2>
         </div>
-        <button type="button" class="chiudi" data-chiudi="dialog-inizio" aria-label="Chiudi">×</button>
+        <button type="button" class="chiudi" data-chiudi="dialog-inizio" data-i18n-aria="arch.chiudi">×</button>
       </header>
 
-      <p id="nota-inizio" class="nota" hidden>
+      <p id="nota-inizio" class="nota" data-i18n="inizio.nota" hidden>
         La partita in corso finirà nell'archivio. Nessun punto va perso.
       </p>
 
       <div class="impostazione">
-        <span class="etichetta">Giocatori</span>
+        <span class="etichetta" data-i18n="inizio.giocatori">Giocatori</span>
         <div class="giocatori-form">
           <div class="giocatore-form">
-            <button id="avatar-inizio-p1" type="button" class="avatar avatar-media" aria-label="Scegli l'immagine del primo giocatore"></button>
+            <button id="avatar-inizio-p1" type="button" class="avatar avatar-media" data-i18n-aria="inizio.avatar1.aria" aria-label="Scegli l'immagine del primo giocatore"></button>
             <label class="campo">
-              <span class="nascosto">Nome del primo giocatore</span>
-              <input id="nome1" type="text" maxlength="20" placeholder="Giocatore 1" autocomplete="off">
+              <span class="nascosto" data-i18n="inizio.nome1.aria">Nome del primo giocatore</span>
+              <input id="nome1" type="text" maxlength="20" data-i18n-placeholder="inizio.nome1.placeholder" placeholder="Giocatore 1" autocomplete="off">
             </label>
           </div>
           <div class="giocatore-form">
-            <button id="avatar-inizio-p2" type="button" class="avatar avatar-media" aria-label="Scegli l'immagine del secondo giocatore"></button>
+            <button id="avatar-inizio-p2" type="button" class="avatar avatar-media" data-i18n-aria="inizio.avatar2.aria" aria-label="Scegli l'immagine del secondo giocatore"></button>
             <label class="campo">
-              <span class="nascosto">Nome del secondo giocatore</span>
-              <input id="nome2" type="text" maxlength="20" placeholder="Giocatore 2" autocomplete="off">
+              <span class="nascosto" data-i18n="inizio.nome2.aria">Nome del secondo giocatore</span>
+              <input id="nome2" type="text" maxlength="20" data-i18n-placeholder="inizio.nome2.placeholder" placeholder="Giocatore 2" autocomplete="off">
             </label>
           </div>
         </div>
       </div>
 
       <div class="impostazione">
-        <span class="etichetta">Si perde a</span>
-        <div class="segmento" role="group" aria-label="Soglia di sconfitta">
+        <span class="etichetta" data-i18n="inizio.soglia">Si perde a</span>
+        <div class="segmento" role="group" data-i18n-aria="inizio.soglia.aria">
           <button type="button" data-soglia="201" aria-pressed="false">201</button>
           <button type="button" data-soglia="501" class="scelto" aria-pressed="true">501</button>
           <button type="button" data-soglia="1001" aria-pressed="false">1001</button>
@@ -295,14 +305,14 @@
 
       <label class="interruttore-riga">
         <span>
-          <strong>Penalità dei 100</strong>
-          <small>Chi non ha aperto paga 100 punti invece delle carte.</small>
+          <strong data-i18n="inizio.penalita">Penalità dei 100</strong>
+          <small data-i18n="inizio.penalita.nota">Chi non ha aperto paga 100 punti invece delle carte.</small>
         </span>
         <input id="penalita-inizio" type="checkbox" checked>
         <span class="interruttore" aria-hidden="true"></span>
       </label>
 
-      <button type="submit" class="primario grande">Inizia a giocare</button>
+      <button type="submit" class="primario grande" data-i18n="inizio.avvia">Inizia a giocare</button>
     </form>
   </dialog>
 
@@ -314,18 +324,18 @@
       <header class="foglio-testa">
         <div>
           <p class="occhiello" id="mano-occhiello">Mano 1</p>
-          <h2 id="titolo-mano">Chi ha pagato la mano?</h2>
+          <h2 id="titolo-mano" data-i18n="mano.titolo">Chi ha pagato la mano?</h2>
         </div>
-        <button type="button" class="chiudi" data-chiudi="dialog-mano" aria-label="Chiudi">×</button>
+        <button type="button" class="chiudi" data-chiudi="dialog-mano" data-i18n-aria="arch.chiudi">×</button>
       </header>
 
-      <p class="nota nota-mano">
+      <p class="nota nota-mano" data-i18n-html="mano.nota">
         Chi ha chiuso prende <strong>0 punti</strong>. Tocca chi ha <strong>pagato</strong>
         la mano (chi non ha chiuso): i punti che scrivi sono i suoi, quelli delle
         carte rimaste in mano.
       </p>
 
-      <div id="scelte-chiuso" class="scelte-chiuso" role="radiogroup" aria-label="Chi ha pagato la mano"></div>
+      <div id="scelte-chiuso" class="scelte-chiuso" role="radiogroup" data-i18n-aria="mano.titolo"></div>
 
       <div id="pannello-punti" class="pannello-punti" hidden>
         <p class="etichetta" id="punti-etichetta">Punti rimasti in mano</p>
@@ -333,15 +343,15 @@
 
         <div class="numero-grande">
           <input id="punti-input" type="number" inputmode="numeric" min="0" max="999" step="1" value="0" aria-labelledby="punti-etichetta">
-          <span>punti</span>
+          <span data-i18n="mano.chips.unita">punti</span>
         </div>
 
-        <div id="chips-punti" class="chips" role="group" aria-label="Punteggi rapidi"></div>
+        <div id="chips-punti" class="chips" role="group" data-i18n-aria="mano.chips.gruppo"></div>
 
         <label class="interruttore-riga" id="riga-non-aperto">
           <span>
-            <strong>Non ha aperto</strong>
-            <small>Paga 100 punti invece delle carte.</small>
+            <strong data-i18n="mano.non.aperto">Non ha aperto</strong>
+            <small data-i18n="mano.non.aperto.nota">Paga 100 punti invece delle carte.</small>
           </span>
           <input id="non-aperto" type="checkbox">
           <span class="interruttore" aria-hidden="true"></span>
@@ -350,7 +360,7 @@
 
       <p id="errore-mano" class="errore" role="alert" hidden></p>
 
-      <button id="salva-mano" type="submit" class="primario grande">Salva la mano</button>
+      <button id="salva-mano" type="submit" class="primario grande" data-i18n="mano.salva">Salva la mano</button>
     </form>
   </dialog>
 
@@ -360,13 +370,13 @@
   <dialog id="dialog-esito" class="foglio foglio-esito" aria-labelledby="esito-titolo">
     <div class="foglio-contenuto">
       <p id="esito-emoji" class="esito-emoji" aria-hidden="true">🏆</p>
-      <p class="occhiello">Partita finita</p>
+      <p class="occhiello" data-i18n="esito.occhiello">Partita finita</p>
       <h2 id="esito-titolo"></h2>
       <p id="esito-dettaglio" class="esito-dettaglio"></p>
       <div id="esito-punteggi" class="esito-punteggi"></div>
       <div class="esito-comandi">
-        <button id="esito-nuova" class="primario" type="button">Nuova partita</button>
-        <button id="esito-chiudi" class="secondario" type="button">Torna al tavolo</button>
+        <button id="esito-nuova" class="primario" type="button" data-i18n="esito.nuova">Nuova partita</button>
+        <button id="esito-chiudi" class="secondario" type="button" data-i18n="esito.torna">Torna al tavolo</button>
       </div>
     </div>
   </dialog>
@@ -378,20 +388,20 @@
     <div class="foglio-contenuto">
       <header class="foglio-testa">
         <div>
-          <p class="occhiello">La vostra partita</p>
-          <h2 id="titolo-impostazioni">Impostazioni</h2>
+          <p class="occhiello" data-i18n="imp.occhiello">La vostra partita</p>
+          <h2 id="titolo-impostazioni" data-i18n="imp.titolo">Impostazioni</h2>
         </div>
-        <button type="button" class="chiudi" data-chiudi="dialog-impostazioni" aria-label="Chiudi">×</button>
+        <button type="button" class="chiudi" data-chiudi="dialog-impostazioni" data-i18n-aria="arch.chiudi">×</button>
       </header>
 
       <div class="impostazione" id="sezione-giocatori-impostazioni">
-        <span class="etichetta">Giocatori</span>
+        <span class="etichetta" data-i18n="imp.giocatori">Giocatori</span>
         <div id="impostazioni-giocatori" class="giocatori-form"></div>
       </div>
 
       <div class="impostazione" id="sezione-soglia-impostazioni">
-        <span class="etichetta">Si perde a</span>
-        <div id="impostazioni-soglie" class="segmento" role="group" aria-label="Soglia di sconfitta">
+        <span class="etichetta" data-i18n="imp.soglia">Si perde a</span>
+        <div id="impostazioni-soglie" class="segmento" role="group" data-i18n-aria="inizio.soglia.aria">
           <button type="button" data-soglia="201" aria-pressed="false">201</button>
           <button type="button" data-soglia="501" aria-pressed="false">501</button>
           <button type="button" data-soglia="1001" aria-pressed="false">1001</button>
@@ -400,8 +410,8 @@
 
       <label class="interruttore-riga" id="riga-penalita-impostazioni">
         <span>
-          <strong>Penalità dei 100</strong>
-          <small>Chi non ha aperto paga 100 punti invece delle carte.</small>
+          <strong data-i18n="imp.penalita">Penalità dei 100</strong>
+          <small data-i18n="inizio.penalita.nota">Chi non ha aperto paga 100 punti invece delle carte.</small>
         </span>
         <input id="penalita-impostazioni" type="checkbox">
         <span class="interruttore" aria-hidden="true"></span>
@@ -409,50 +419,74 @@
 
       <label class="interruttore-riga">
         <span>
-          <strong>Effetti sonori</strong>
-          <small>Carte, penalità, annulla e fanfara finale.</small>
+          <strong data-i18n="imp.suoni">Effetti sonori</strong>
+          <small data-i18n="imp.suoni.nota">Carte, penalità, annulla e fanfara finale.</small>
         </span>
         <input id="suoni-impostazioni" type="checkbox">
         <span class="interruttore" aria-hidden="true"></span>
       </label>
 
       <div class="impostazione">
+        <span class="etichetta" data-i18n="imp.lingua">Lingua</span>
+        <div class="segmento due" role="group" data-i18n-aria="lingua.etichetta">
+          <button type="button" data-lingua="it" aria-pressed="true">
+            <svg class="bandiera" viewBox="0 0 3 2" aria-hidden="true" focusable="false">
+              <rect width="1" height="2" fill="#009246"/>
+              <rect x="1" width="1" height="2" fill="#f7f5ec"/>
+              <rect x="2" width="1" height="2" fill="#ce2b37"/>
+            </svg>
+            <span data-i18n="lingua.italiano">Italiano</span>
+          </button>
+          <button type="button" data-lingua="en" aria-pressed="false">
+            <svg class="bandiera" viewBox="0 0 60 30" aria-hidden="true" focusable="false">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="M0 0l60 30m0-30L0 30" stroke="#ffffff" stroke-width="6"/>
+              <path d="M0 0l60 30m0-30L0 30" stroke="#c8102e" stroke-width="2"/>
+              <path d="M30 0v30M0 15h60" stroke="#ffffff" stroke-width="10"/>
+              <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>
+            </svg>
+            <span data-i18n="lingua.inglese">Inglese</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="impostazione">
         <button id="apri-archivio" class="secondario largo" type="button">
-          Partite passate <span id="conteggio-archivio" class="conteggio">0</span>
+          <span data-i18n="imp.partite.passate">Partite passate</span> <span id="conteggio-archivio" class="conteggio">0</span>
         </button>
       </div>
 
       <div class="impostazione">
-        <span class="etichetta">Regole</span>
+        <span class="etichetta" data-i18n="imp.regole">Regole</span>
         <a class="secondario largo link-regole" href="https://it.wikipedia.org/wiki/Scala_40" target="_blank" rel="noopener noreferrer">
-          Scala 40 su Wikipedia <span aria-hidden="true">↗</span>
+          <span data-i18n="imp.regole.link">Scala 40 su Wikipedia</span> <span aria-hidden="true">↗</span>
         </a>
-        <p class="nota">Regole ufficiali, varianti e valore delle carte.</p>
+        <p class="nota" data-i18n="imp.regole.nota">Regole ufficiali, varianti e valore delle carte.</p>
       </div>
 
       <div class="impostazione">
-        <span class="etichetta">Privacy</span>
-        <a class="secondario largo link-regole" href="./privacy.html">
-          Informativa sulla privacy <span aria-hidden="true">→</span>
+        <span class="etichetta" data-i18n="imp.privacy">Privacy</span>
+        <p class="nota" data-i18n="imp.privacy.testo">Nessun account, nessun server: i dati restano sul telefono.</p>
+        <a class="link-privacy" href="https://github.com/LivGirella/Scala40/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="imp.privacy.link">Leggi l'informativa</span> <span aria-hidden="true">↗</span>
         </a>
-        <p class="nota">Nessun account e nessun server: i dati restano sul telefono. La pagina è in italiano e inglese.</p>
       </div>
 
       <div class="impostazione">
-        <span class="etichetta">Backup</span>
+        <span class="etichetta" data-i18n="imp.backup">Backup</span>
         <div class="riga-bottoni">
-          <button id="esporta-impostazioni" class="secondario" type="button">Esporta</button>
-          <button id="importa-impostazioni" class="secondario" type="button">Importa</button>
+          <button id="esporta-impostazioni" class="secondario" type="button" data-i18n="imp.esporta">Esporta</button>
+          <button id="importa-impostazioni" class="secondario" type="button" data-i18n="imp.importa">Importa</button>
         </div>
-        <p class="nota">Il file va in OneDrive o Drive. Anche le foto viaggiano dentro.</p>
+        <p class="nota" data-i18n="imp.backup.nota">Il file va in OneDrive o Drive. Anche le foto viaggiano dentro.</p>
       </div>
 
       <div class="impostazione">
-        <button id="installa" class="secondario largo" type="button" hidden>Installa sul telefono</button>
-        <button id="nuova-partita-2" class="pericolo largo" type="button">Nuova partita</button>
+        <button id="installa" class="secondario largo" type="button" data-i18n="imp.installa" hidden>Installa sul telefono</button>
+        <button id="nuova-partita-2" class="pericolo largo" type="button" data-i18n="imp.nuova">Nuova partita</button>
       </div>
 
-      <p class="versione">Versione <span id="versione-2">1</span> · tutti i dati restano sul telefono</p>
+      <p class="versione"><span data-i18n="piede.versione">Versione</span> <span id="versione-2">1</span></p>
     </div>
   </dialog>
 
@@ -463,16 +497,16 @@
     <div class="foglio-contenuto">
       <header class="foglio-testa">
         <div>
-          <p class="occhiello">Il vostro storico</p>
-          <h2 id="titolo-archivio">Partite passate</h2>
+          <p class="occhiello" data-i18n="arch.occhiello">Il vostro storico</p>
+          <h2 id="titolo-archivio" data-i18n="arch.titolo">Partite passate</h2>
         </div>
-        <button type="button" class="chiudi" data-chiudi="dialog-archivio" aria-label="Chiudi">×</button>
+        <button type="button" class="chiudi" data-chiudi="dialog-archivio" data-i18n-aria="arch.chiudi">×</button>
       </header>
 
       <div id="archivio-lista" class="archivio-lista"></div>
-      <p id="archivio-vuoto" class="vuoto" hidden>Nessuna partita passata. Per ora.</p>
+      <p id="archivio-vuoto" class="vuoto" data-i18n="arch.vuoto" hidden>Nessuna partita passata. Per ora.</p>
 
-      <button type="button" class="secondario largo" data-chiudi="dialog-archivio">Chiudi</button>
+      <button type="button" class="secondario largo" data-chiudi="dialog-archivio" data-i18n="arch.chiudi">Chiudi</button>
     </div>
   </dialog>
 
@@ -483,32 +517,32 @@
     <div class="foglio-contenuto">
       <header class="foglio-testa">
         <div>
-          <p class="occhiello">L'immagine</p>
+          <p class="occhiello" data-i18n="avatar.occhiello">L'immagine</p>
           <h2 id="avatar-titolo">Scegli per Giocatore 1</h2>
         </div>
-        <button type="button" class="chiudi" data-chiudi="dialog-avatar" aria-label="Chiudi">×</button>
+        <button type="button" class="chiudi" data-chiudi="dialog-avatar" data-i18n-aria="arch.chiudi">×</button>
       </header>
 
-      <div id="griglia-emoji" class="griglia-emoji" role="group" aria-label="Emoji"></div>
+      <div id="griglia-emoji" class="griglia-emoji" role="group" data-i18n-aria="avatar.griglia"></div>
 
-      <div class="separatore"><span>oppure</span></div>
+      <div class="separatore"><span data-i18n="avatar.oppure">oppure</span></div>
 
-      <button id="scegli-foto" class="secondario largo" type="button">Usa una foto</button>
+      <button id="scegli-foto" class="secondario largo" type="button" data-i18n="avatar.foto">Usa una foto</button>
       <input id="file-foto" type="file" accept="image/*" hidden>
-      <p class="nota">La foto viene ridotta e resta solo su questo telefono.</p>
+      <p class="nota" data-i18n="avatar.foto.nota">La foto viene ridotta e resta solo su questo telefono.</p>
       <p id="errore-avatar" class="errore" role="alert" hidden></p>
     </div>
   </dialog>
 
   <div id="banner-aggiorna" class="banner" hidden>
-    <p>È pronta una nuova versione.</p>
-    <button id="aggiorna" type="button">Ricarica</button>
+    <p data-i18n="banner.testo">È pronta una nuova versione.</p>
+    <button id="aggiorna" type="button" data-i18n="banner.ricarica">Ricarica</button>
   </div>
 
   <noscript>
-    <p class="avviso avviso-errore">Per usare il segnapunti serve JavaScript attivo.</p>
+    <p class="avviso avviso-errore" data-i18n="noscript">Per usare il segnapunti serve JavaScript attivo.</p>
   </noscript>
 
-  <script type="module" src="./js/app.js?v=1.1.2"></script>
+  <script type="module" src="./js/app.js?v=1.1.3"></script>
 </body>
 </html>

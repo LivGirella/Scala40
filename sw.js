@@ -5,15 +5,16 @@
    aggiorna i link ?v= in index.html e privacy.html: così i telefoni
    scaricano davvero il CSS e il JavaScript nuovi.
    ---------------------------------------------------------------- */
-const VERSION = '1.1.2';
+const VERSION = '1.1.3';
 const CACHE = `scala40-v${VERSION}`;
 
 const FILE_BASE = [
   './',
   './index.html',
   './privacy.html',
-  './css/style.css?v=1.1.2',
-  './js/app.js?v=1.1.2',
+  './css/style.css?v=1.1.3',
+  './js/app.js?v=1.1.3',
+  './js/lingua.js',
   './js/regole.mjs',
   './js/statistiche.mjs',
   './js/archivio.js',

@@ -41,7 +41,16 @@ import {
 
 import { calcolaStatistiche } from './statistiche.mjs';
 
-const VERSIONE_APP = '1.1.2';
+import {
+  LINGUE,
+  impostaLingua,
+  lingua,
+  locale,
+  plurale,
+  testo
+} from './lingua.js';
+
+const VERSIONE_APP = '1.1.3';
 const $ = (selettore) => document.querySelector(selettore);
 
 const stato = {
@@ -70,11 +79,11 @@ let inAttesaRicarica = false;
 /* --- Aiuti ------------------------------------------------------ */
 
 function nomeDi(partita, id) {
-  return partita.giocatori.find((g) => g.id === id)?.nome || 'Giocatore';
+  return partita.giocatori.find((g) => g.id === id)?.nome || testo('parola.giocatore');
 }
 
 function dataLunga(ms) {
-  return new Intl.DateTimeFormat('it-IT', {
+  return new Intl.DateTimeFormat(locale(), {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
@@ -95,11 +104,63 @@ function dataBreve(ms) {
     opzioni.year = 'numeric';
   }
 
-  return new Intl.DateTimeFormat('it-IT', opzioni).format(data);
+  return new Intl.DateTimeFormat(locale(), opzioni).format(data);
 }
 
-function plurale(n, singolare, plurale) {
-  return `${n} ${n === 1 ? singolare : plurale}`;
+/* --- Lingua ----------------------------------------------------- */
+
+/* Riempie i testi fissi scritti in index.html. */
+function applicaTestiStatici() {
+  for (const elemento of document.querySelectorAll('[data-i18n]')) {
+    elemento.textContent = testo(elemento.dataset.i18n);
+  }
+
+  for (const elemento of document.querySelectorAll('[data-i18n-html]')) {
+    elemento.innerHTML = testo(elemento.dataset.i18nHtml);
+  }
+
+  for (const elemento of document.querySelectorAll('[data-i18n-aria]')) {
+    elemento.setAttribute('aria-label', testo(elemento.dataset.i18nAria));
+  }
+
+  for (const elemento of document.querySelectorAll('[data-i18n-title]')) {
+    elemento.setAttribute('title', testo(elemento.dataset.i18nTitle));
+  }
+
+  for (const elemento of document.querySelectorAll('[data-i18n-placeholder]')) {
+    elemento.setAttribute('placeholder', testo(elemento.dataset.i18nPlaceholder));
+  }
+
+  document.documentElement.lang = lingua();
+  document.title = testo('app.titolo');
+
+  const descrizione = document.querySelector('meta[name="description"]');
+  if (descrizione) descrizione.setAttribute('content', testo('app.descrizione'));
+}
+
+function aggiornaLingue() {
+  for (const bottone of document.querySelectorAll('[data-lingua]')) {
+    const scelta = bottone.dataset.lingua === lingua();
+    bottone.setAttribute('aria-pressed', String(scelta));
+    bottone.classList.toggle('scelto', scelta);
+  }
+}
+
+/* Cambia lingua ovunque: testi fissi, schermata e dialoghi aperti. */
+function cambiaLingua(codice) {
+  if (!LINGUE.includes(codice) || codice === lingua()) return;
+
+  impostaLingua(codice);
+  applicaTestiStatici();
+  aggiornaLingue();
+  aggiornaIconaSuoni();
+  disegna();
+
+  if (dialogImpostazioni.open) disegnaImpostazioni();
+  if (dialogArchivio.open) disegnaArchivio();
+  if (dialogInizio.open) disegnaFormInizio();
+
+  suona('tocco');
 }
 
 function avvisa(messaggio) {
@@ -141,7 +202,7 @@ async function scrivi(partita) {
     return true;
   } catch (errore) {
     console.error(errore);
-    avvisa('Non riesco a salvare. Riprova.');
+    avvisa(testo('avviso.salva'));
     return false;
   }
 }
@@ -160,7 +221,7 @@ async function ricarica() {
     disegna();
   } catch (errore) {
     console.error(errore);
-    avvisa('Non riesco a leggere i dati salvati.');
+    avvisa(testo('avviso.leggi'));
   }
 }
 
@@ -169,9 +230,9 @@ function configurazioneDa(partita) {
   const g2 = partita?.giocatori?.find((g) => g.id === 'p2');
 
   return {
-    nome1: g1?.nome || 'Giocatore 1',
+    nome1: g1?.nome || testo('inizio.nome1.placeholder'),
     avatar1: g1?.avatar || { tipo: 'emoji', valore: '🦊' },
-    nome2: g2?.nome || 'Giocatore 2',
+    nome2: g2?.nome || testo('inizio.nome2.placeholder'),
     avatar2: g2?.avatar || { tipo: 'emoji', valore: '🐼' },
     soglia: partita?.soglia || SOGLIA_PREDEFINITA,
     penalita100: partita ? partita.penalita100 !== false : true
@@ -189,7 +250,7 @@ function disegna() {
   $('#gioco').hidden = statistiche || !partita;
   $('#sezione-storico').hidden = statistiche || !partita;
   $('#apri-statistiche').setAttribute('aria-pressed', String(statistiche));
-  $('#statistiche-piede').textContent = statistiche ? 'Torna al tavolo' : 'Statistiche';
+  $('#statistiche-piede').textContent = statistiche ? testo('esito.torna') : testo('piede.statistiche');
 
   if (statistiche) {
     disegnaStatistiche();
@@ -210,13 +271,13 @@ function disegna() {
 }
 
 function aggiornaScorciatoiaStatistiche() {
-  const finite = stato.archivio.some((p) => p.stato === 'finita');
+  const finite = archivio().some((p) => p.stato === 'finita');
   $('#statistiche-benvenuto').hidden = !finite;
 }
 
 function disegnaUltimaPartita() {
   const elemento = $('#ultima-partita');
-  const ultima = stato.archivio[0];
+  const ultima = archivio()[0];
 
   aggiornaScorciatoiaStatistiche();
 
@@ -226,15 +287,15 @@ function disegnaUltimaPartita() {
   }
 
   const esito = esitoPartita(ultima);
-  let testo = `Ultima partita interrotta · ${dataLunga(ultima.aggiornata)}`;
+  let testoUltima = testo('benvenuto.ultima.interrotta');
 
   if (esito?.tipo === 'vittoria') {
-    testo = `Ultima partita: ha vinto ${nomeDi(ultima, esito.vincitore)} · ${dataLunga(ultima.aggiornata)}`;
+    testoUltima = testo('benvenuto.ultima.vinta', { nome: nomeDi(ultima, esito.vincitore) });
   } else if (esito?.tipo === 'pareggio') {
-    testo = `Ultima partita: pareggio · ${dataLunga(ultima.aggiornata)}`;
+    testoUltima = testo('benvenuto.ultima.pareggio');
   }
 
-  elemento.textContent = testo;
+  elemento.textContent = `${testoUltima} · ${dataBreve(ultima.aggiornata)}`;
   elemento.hidden = false;
 }
 
@@ -262,7 +323,7 @@ function disegnaGiocatori(partita) {
     const avatar = document.createElement('button');
     avatar.type = 'button';
     avatar.className = 'avatar';
-    avatar.setAttribute('aria-label', `Cambia l'immagine di ${giocatore.nome}`);
+    avatar.setAttribute('aria-label', testo('aria.cambia.immagine', { nome: giocatore.nome }));
     riempiAvatar(avatar, giocatore.avatar);
     avatar.addEventListener('click', () => apriAvatar('partita', giocatore.id));
     avatarBox.append(avatar);
@@ -271,7 +332,7 @@ function disegnaGiocatori(partita) {
       const corona = document.createElement('span');
       corona.className = 'corona';
       corona.textContent = '👑';
-      corona.title = 'In vantaggio';
+      corona.title = testo('giocatore.in.vantaggio');
       corona.setAttribute('aria-hidden', 'true');
       avatarBox.append(corona);
     }
@@ -283,17 +344,22 @@ function disegnaGiocatori(partita) {
     nome.type = 'button';
     nome.className = 'nome-giocatore';
     nome.textContent = giocatore.nome;
-    nome.setAttribute('aria-label', `Cambia il nome di ${giocatore.nome}`);
+    nome.setAttribute('aria-label', testo('aria.cambia.nome', { nome: giocatore.nome }));
     nome.addEventListener('click', () => apriImpostazioni(giocatore.id));
 
     const sotto = document.createElement('p');
     sotto.className = 'sotto-nome';
 
     const pezzi = [];
-    if (eMazziere) pezzi.push('mazziere');
     const mancano = mancante(punti[giocatore.id], partita.soglia);
-    pezzi.push(mancano === 0 ? 'soglia raggiunta' : `mancano ${mancano}`);
+
+    if (!esito) {
+      if (eMazziere) pezzi.push(testo('giocatore.mazziere'));
+      pezzi.push(mancano === 0 ? testo('giocatore.soglia.raggiunta') : testo('giocatore.mancano', { n: mancano }));
+    }
+
     sotto.textContent = pezzi.join(' · ');
+    sotto.hidden = pezzi.length === 0;
 
     if (eMazziere) sotto.classList.add('mazziere-attivo');
 
@@ -327,10 +393,10 @@ function disegnaGiocatori(partita) {
 }
 
 function disegnaInfo(partita) {
-  $('#info-soglia').textContent = `Si perde a ${partita.soglia}`;
+  $('#info-soglia').textContent = testo('gioco.info.soglia', { n: partita.soglia });
   $('#info-mano').textContent = partita.stato === 'in corso'
-    ? `Mano ${partita.mani.length + 1}`
-    : `Partita finita · ${partita.mani.length} mani`;
+    ? testo('gioco.info.mano', { n: partita.mani.length + 1 })
+    : `${testo('gioco.info.finita')} · ${plurale(partita.mani.length, 'parola.mano', 'parola.mani')}`;
 }
 
 function disegnaEsito(partita) {
@@ -356,11 +422,15 @@ function disegnaEsito(partita) {
   dettaglio.className = 'banda-dettaglio';
 
   if (esito.tipo === 'pareggio') {
-    titolo.textContent = 'Pareggio';
-    dettaglio.textContent = `Entrambi a ${esito.punti.p1} punti.`;
+    titolo.textContent = testo('esito.pareggio');
+    dettaglio.textContent = testo('esito.banda.pareggio', { n: esito.punti.p1 });
   } else {
-    titolo.textContent = `Ha vinto ${nomeDi(partita, esito.vincitore)}`;
-    dettaglio.textContent = `${nomeDi(partita, esito.perdente)} ha ${esito.punti[esito.perdente]} punti (si perde a ${partita.soglia}).`;
+    titolo.textContent = testo('esito.vittoria', { nome: nomeDi(partita, esito.vincitore) });
+    dettaglio.textContent = testo('esito.banda.dettaglio', {
+      nome: nomeDi(partita, esito.perdente),
+      n: esito.punti[esito.perdente],
+      soglia: partita.soglia
+    });
   }
 
   banda.append(titolo, dettaglio);
@@ -391,7 +461,7 @@ function disegnaStorico(partita) {
 
     const numero = document.createElement('span');
     numero.className = 'mano-n';
-    numero.textContent = `Mano ${mano.n}`;
+    numero.textContent = testo('storico.mano', { n: mano.n });
 
     const punti = document.createElement('span');
     punti.className = 'punti-mano';
@@ -403,12 +473,13 @@ function disegnaStorico(partita) {
     const dettaglio = document.createElement('div');
     dettaglio.className = 'dettaglio';
 
-    let testo = `Ha chiuso ${nomeDi(partita, mano.chiuso)} · ${nomeDi(partita, altroGiocatore(mano.chiuso))} ha pagato`;
+    let frase = `${testo('storico.chiuso', { nome: nomeDi(partita, mano.chiuso) })} · ` +
+      `${testo('storico.pagato', { nome: nomeDi(partita, altroGiocatore(mano.chiuso)) })}`;
     if (mano.nonAperti && mano.nonAperti.length > 0 && partita.penalita100 !== false) {
-      testo += ` · non ha aperto (+100)`;
+      frase += ` · ${testo('storico.non.aperto')}`;
     }
-    testo += ` · mazziere ${nomeDi(partita, mano.mazziere || 'p1')}`;
-    dettaglio.textContent = testo;
+    frase += ` · ${testo('storico.mazziere', { nome: nomeDi(partita, mano.mazziere || 'p1') })}`;
+    dettaglio.textContent = frase;
 
     voce.append(riga, dettaglio);
     lista.append(voce);
@@ -435,18 +506,28 @@ function tutteLePartite() {
   return partite;
 }
 
+/* Le partite mostrate nell'archivio: quelle salvate più quella appena
+   finita, che resta sul tavolo finché non se ne comincia un'altra. */
+function archivio() {
+  if (stato.partita && stato.partita.stato === 'finita') {
+    return [stato.partita, ...stato.archivio];
+  }
+
+  return stato.archivio;
+}
+
 function descriviStriscia(striscia) {
   if (!striscia) return '';
 
   if (striscia.tipo === 'vittoria') {
-    return `${plurale(striscia.n, 'vittoria', 'vittorie')} di fila`;
+    return `${plurale(striscia.n, 'parola.vittoria', 'parola.vittorie')} ${testo('stat.striscia.fila')}`;
   }
 
   if (striscia.tipo === 'sconfitta') {
-    return `${plurale(striscia.n, 'sconfitta', 'sconfitte')} di fila`;
+    return `${plurale(striscia.n, 'parola.sconfitta', 'parola.sconfitte')} ${testo('stat.striscia.fila')}`;
   }
 
-  return plurale(striscia.n, 'pareggio', 'pareggi');
+  return plurale(striscia.n, 'parola.pareggio', 'parola.pareggi');
 }
 
 function disegnaStatistiche() {
@@ -496,12 +577,12 @@ function disegnaStatGiocatori(stat) {
     nome.className = 'stat-giocatore-nome';
     nome.textContent = giocatore.nome;
 
-    let ruolo = `${giocatore.posizione}° posto`;
+    let ruolo = testo('stat.ruolo.posto', { n: giocatore.posizione });
 
     if (stat.giocatori.length > 1 && giocatore.posizione === 1) {
-      ruolo = 'In testa';
+      ruolo = testo('stat.ruolo.testa');
     } else if (stat.giocatori.length > 1 && giocatore.posizione === stat.giocatori.length) {
-      ruolo = 'Da recuperare';
+      ruolo = testo('stat.ruolo.recuperare');
     }
 
     const striscia = descriviStriscia(giocatore.striscia);
@@ -528,10 +609,10 @@ function disegnaStatGiocatori(stat) {
     barra.setAttribute('role', 'img');
     barra.setAttribute(
       'aria-label',
-      `${giocatore.nome}: ${plurale(giocatore.vittorie, 'vittoria', 'vittorie')}, ` +
-      `${plurale(giocatore.sconfitte, 'sconfitta', 'sconfitte')}, ` +
-      `${plurale(giocatore.pareggi, 'pareggio', 'pareggi')} su ` +
-      `${plurale(giocatore.partite, 'partita', 'partite')}`
+      `${giocatore.nome}: ${plurale(giocatore.vittorie, 'parola.vittoria', 'parola.vittorie')}, ` +
+      `${plurale(giocatore.sconfitte, 'parola.sconfitta', 'parola.sconfitte')}, ` +
+      `${plurale(giocatore.pareggi, 'parola.pareggio', 'parola.pareggi')} ` +
+      `${testo('stat.barra.su')} ${plurale(giocatore.partite, 'parola.partita', 'parola.partite')}`
     );
 
     const vittorie = document.createElement('span');
@@ -552,9 +633,9 @@ function disegnaStatGiocatori(stat) {
     conteggi.className = 'stat-conteggi';
 
     for (const [sigla, valore] of [
-      ['V', giocatore.vittorie],
-      ['S', giocatore.sconfitte],
-      ['P', giocatore.pareggi]
+      [testo('stat.sigla.v'), giocatore.vittorie],
+      [testo('stat.sigla.s'), giocatore.sconfitte],
+      [testo('stat.sigla.p'), giocatore.pareggi]
     ]) {
       const voce = document.createElement('span');
       const forte = document.createElement('strong');
@@ -566,7 +647,7 @@ function disegnaStatGiocatori(stat) {
     const media = document.createElement('span');
     const forteMedia = document.createElement('strong');
     forteMedia.textContent = String(giocatore.mediaPunti);
-    media.append(forteMedia, ' media punti');
+    media.append(forteMedia, ` ${testo('stat.media.punti')}`);
     conteggi.append(media);
 
     carta.append(testa, barra, conteggi);
@@ -579,9 +660,9 @@ function disegnaStatDistacco(stat) {
   sintesi.textContent = '';
 
   const voci = [
-    ['Media', stat.distacco.media],
-    ['Più ampio', stat.distacco.massimo?.valore ?? 0],
-    ['Ultimo', stat.distacco.ultimo?.valore ?? 0]
+    [testo('stat.distacco.media'), stat.distacco.media],
+    [testo('stat.distacco.massimo'), stat.distacco.massimo?.valore ?? 0],
+    [testo('stat.distacco.ultimo'), stat.distacco.ultimo?.valore ?? 0]
   ];
 
   for (const [etichetta, valore] of voci) {
@@ -639,7 +720,7 @@ function disegnaStatDistacco(stat) {
     const valore = document.createElement('span');
     valore.className = 'stat-distacco-punti';
     valore.textContent = String(partita.distacco);
-    valore.setAttribute('aria-label', `distacco di ${partita.distacco} punti`);
+    valore.setAttribute('aria-label', testo('stat.distacco.aria', { n: partita.distacco }));
 
     linea.append(track, valore);
     riga.append(meta, punteggi, linea);
@@ -647,8 +728,8 @@ function disegnaStatDistacco(stat) {
   }
 
   $('#stat-distacchi-nota').textContent = stat.distacco.partite.length > 8
-    ? 'Le ultime 8 partite finite, dalla più recente.'
-    : 'Tutte le partite finite, dalla più recente.';
+    ? testo('stat.distacco.ultime8')
+    : testo('stat.distacco.tutte');
 }
 
 function disegnaStatClassifica(stat) {
@@ -734,47 +815,47 @@ function disegnaStatRecord(stat) {
   if (vittoriaNetta) {
     const p = vittoriaNetta;
     contenitore.append(cartaRecord(
-      'Vittoria più netta',
-      `${p.valore} punti`,
+      testo('stat.record.netta'),
+      `${p.valore} ${testo('parola.punti')}`,
       `${p.nomi[p.vincitore]} ${p.punti[p.vincitore]} · ` +
         `${p.nomi[p.perdente]} ${p.punti[p.perdente]} · ${dataBreve(p.data)}`,
       true
     ));
   } else {
-    contenitore.append(cartaRecord('Vittoria più netta', '—', 'Ancora nessuna vittoria.'));
+    contenitore.append(cartaRecord(testo('stat.record.netta'), '—', testo('stat.record.nessuna.vittoria')));
   }
 
   if (vittoriaSofferta) {
     const p = vittoriaSofferta;
     contenitore.append(cartaRecord(
-      'Vittoria più sofferta',
-      `${p.valore} punti`,
+      testo('stat.record.sofferta'),
+      `${p.valore} ${testo('parola.punti')}`,
       `${p.nomi[p.vincitore]} ${p.punti[p.vincitore]} · ` +
         `${p.nomi[p.perdente]} ${p.punti[p.perdente]} · ${dataBreve(p.data)}`
     ));
   } else {
-    contenitore.append(cartaRecord('Vittoria più sofferta', '—', 'Ancora nessuna vittoria.'));
+    contenitore.append(cartaRecord(testo('stat.record.sofferta'), '—', testo('stat.record.nessuna.vittoria')));
   }
 
   if (partitaPiuLunga) {
     const p = partitaPiuLunga;
     contenitore.append(cartaRecord(
-      'Partita più lunga',
-      plurale(p.mani, 'mano', 'mani'),
+      testo('stat.record.lunga'),
+      plurale(p.mani, 'parola.mano', 'parola.mani'),
       `${p.nomi.p1} · ${p.nomi.p2} · ${dataBreve(p.data)}`
     ));
   } else {
-    contenitore.append(cartaRecord('Partita più lunga', '—', 'Ancora nessuna mano.'));
+    contenitore.append(cartaRecord(testo('stat.record.lunga'), '—', testo('stat.record.nessuna.mano')));
   }
 
   if (serieMigliore) {
     contenitore.append(cartaRecord(
-      'Serie più lunga',
-      `${serieMigliore.n} di fila`,
-      `${serieMigliore.nome} · vittorie consecutive`
+      testo('stat.record.serie'),
+      `${plurale(serieMigliore.n, 'parola.vittoria', 'parola.vittorie')} ${testo('stat.striscia.fila')}`,
+      testo('stat.record.serie.dettaglio', { nome: serieMigliore.nome })
     ));
   } else {
-    contenitore.append(cartaRecord('Serie più lunga', '—', 'Ancora nessuna serie.'));
+    contenitore.append(cartaRecord(testo('stat.record.serie'), '—', testo('stat.record.nessuna.serie')));
   }
 }
 
@@ -800,7 +881,7 @@ function disegnaEmoji() {
     const bottone = document.createElement('button');
     bottone.type = 'button';
     bottone.textContent = emoji;
-    bottone.setAttribute('aria-label', `Usa ${emoji}`);
+    bottone.setAttribute('aria-label', testo('avatar.usa', { emoji }));
     bottone.setAttribute('aria-pressed', String(corrente?.tipo === 'emoji' && corrente.valore === emoji));
 
     if (corrente?.tipo === 'emoji' && corrente.valore === emoji) {
@@ -826,7 +907,7 @@ function apriAvatar(tipo, id) {
     ? nomeDi(stato.partita, id)
     : (id === 'p1' ? stato.bozza.nome1 : stato.bozza.nome2);
 
-  $('#avatar-titolo').textContent = `Immagine di ${nome}`;
+  $('#avatar-titolo').textContent = testo('avatar.titolo', { nome });
   $('#errore-avatar').hidden = true;
   $('#errore-avatar').textContent = '';
 
@@ -882,7 +963,7 @@ function caricaImmagine(file) {
 
     immagine.onerror = () => {
       URL.revokeObjectURL(url);
-      ko(new Error('Questa foto non si riesce a leggere. Se è HEIC, scegline un\'altra o scattala dall\'app.'));
+      ko(new Error(testo('avatar.errore.heic')));
     };
 
     immagine.src = url;
@@ -891,11 +972,11 @@ function caricaImmagine(file) {
 
 async function preparaFoto(file) {
   if (!file.type.startsWith('image/')) {
-    throw new Error('Scegli un file immagine (JPG, PNG, WEBP...).');
+    throw new Error(testo('avatar.errore.tipo'));
   }
 
   if (file.size > 15 * 1024 * 1024) {
-    throw new Error('La foto è troppo grande (massimo 15 MB).');
+    throw new Error(testo('avatar.errore.grande'));
   }
 
   const immagine = await caricaImmagine(file);
@@ -904,7 +985,7 @@ async function preparaFoto(file) {
   const lato = Math.min(larghezza, altezza);
 
   if (!lato) {
-    throw new Error('Questa foto non si riesce a leggere. Provane un\'altra.');
+    throw new Error(testo('avatar.errore.leggi2'));
   }
 
   const sx = (larghezza - lato) / 2;
@@ -937,7 +1018,7 @@ async function preparaFoto(file) {
   }
 
   if (dati.length > FOTO_MASSIMA) {
-    throw new Error('La foto resta troppo grande. Provane una più semplice.');
+    throw new Error(testo('avatar.errore.complessa'));
   }
 
   return { tipo: 'foto', valore: dati };
@@ -981,23 +1062,23 @@ function disegnaFormInizio() {
 
 function leggiBozzaDalForm() {
   if (!stato.bozza) return;
-  stato.bozza.nome1 = nomePulito($('#nome1').value, 'Giocatore 1');
-  stato.bozza.nome2 = nomePulito($('#nome2').value, 'Giocatore 2');
+  stato.bozza.nome1 = nomePulito($('#nome1').value, testo('inizio.nome1.placeholder'));
+  stato.bozza.nome2 = nomePulito($('#nome2').value, testo('inizio.nome2.placeholder'));
   stato.bozza.penalita100 = $('#penalita-inizio').checked;
 }
 
 async function iniziaPartita(evento) {
   evento.preventDefault();
 
-  const nome1 = nomePulito($('#nome1').value, 'Giocatore 1');
-  const nome2 = nomePulito($('#nome2').value, 'Giocatore 2');
+  const nome1 = nomePulito($('#nome1').value, testo('inizio.nome1.placeholder'));
+  const nome2 = nomePulito($('#nome2').value, testo('inizio.nome2.placeholder'));
   const soglia = normalizzaSoglia(stato.bozza?.soglia ?? SOGLIA_PREDEFINITA);
   const penalita100 = $('#penalita-inizio').checked;
   const vecchia = stato.partita;
 
   if (vecchia && vecchia.stato === 'in corso') {
     if (vecchia.mani.length > 0) {
-      if (!confirm(`La partita in corso (${vecchia.mani.length} mani) finisce nell'archivio. Iniziare la nuova?`)) {
+      if (!confirm(testo('avviso.conferma.nuova', { n: vecchia.mani.length }))) {
         return;
       }
 
@@ -1010,7 +1091,7 @@ async function iniziaPartita(evento) {
         await eliminaPartita(vecchia.id);
       } catch (errore) {
         console.error(errore);
-        avvisa('Non riesco a preparare la nuova partita.');
+        avvisa(testo('avviso.prepara'));
         return;
       }
     }
@@ -1036,7 +1117,7 @@ async function iniziaPartita(evento) {
   await ricarica();
 
   suona('mescola');
-  avvisa(`Buona partita! Mazziere: ${nomeDi(nuova, nuova.mazziere)}.`);
+  avvisa(testo('avviso.buona.partita', { nome: nomeDi(nuova, nuova.mazziere) }));
 }
 
 /* --- Mano ------------------------------------------------------- */
@@ -1047,7 +1128,10 @@ function apriMano() {
 
   stato.mano = { paga: null, punti: '0', nonAperto: false };
 
-  $('#mano-occhiello').textContent = `Mano ${partita.mani.length + 1} · mazziere ${nomeDi(partita, partita.mazziere)}`;
+  $('#mano-occhiello').textContent = testo('mano.occhiello', {
+    n: partita.mani.length + 1,
+    nome: nomeDi(partita, partita.mazziere)
+  });
   $('#errore-mano').hidden = true;
   $('#errore-mano').textContent = '';
   $('#punti-input').value = '0';
@@ -1085,9 +1169,9 @@ function disegnaSceltePaga() {
     ruolo.className = 'ruolo';
 
     if (stato.mano.paga === giocatore.id) {
-      ruolo.textContent = 'paga · prende i punti';
+      ruolo.textContent = testo('mano.paga.ruolo');
     } else if (stato.mano.paga) {
-      ruolo.textContent = 'ha chiuso · 0 punti';
+      ruolo.textContent = testo('mano.chiuso.ruolo');
     }
 
     bottone.append(avatar, nome, ruolo);
@@ -1123,7 +1207,7 @@ function disegnaChips() {
     const bottone = document.createElement('button');
     bottone.type = 'button';
     bottone.textContent = String(valore);
-    bottone.setAttribute('aria-label', `${valore} punti`);
+    bottone.setAttribute('aria-label', testo('mano.chips.aria', { n: valore }));
 
     if (!stato.mano.nonAperto && Number(stato.mano.punti) === valore) {
       bottone.classList.add('scelto');
@@ -1154,8 +1238,12 @@ function aggiornaPannelloPunti() {
   const chiPaga = stato.partita.giocatori.find((g) => g.id === paga);
   const chiChiude = stato.partita.giocatori.find((g) => g.id === chiuso);
 
-  $('#punti-etichetta').textContent = `Punti rimasti in mano a ${chiPaga?.nome || 'chi paga'}`;
-  $('#punti-chiudi').textContent = `${chiChiude?.nome || "l'altro"} ha chiuso e prende 0 punti.`;
+  $('#punti-etichetta').textContent = testo('mano.punti.etichetta', {
+    nome: chiPaga?.nome || testo('mano.punti.chi.paga')
+  });
+  $('#punti-chiudi').textContent = testo('mano.punti.chiudi', {
+    nome: chiChiude?.nome || testo('mano.punti.l.altro')
+  });
 
   const input = $('#punti-input');
   input.value = stato.mano.nonAperto ? '100' : stato.mano.punti;
@@ -1176,7 +1264,7 @@ async function salvaMano(evento) {
   errore.textContent = '';
 
   if (!stato.mano.paga) {
-    errore.textContent = 'Tocca chi ha pagato la mano.';
+    errore.textContent = testo('mano.errore.paga');
     errore.hidden = false;
     return;
   }
@@ -1186,7 +1274,7 @@ async function salvaMano(evento) {
   const valore = stato.mano.nonAperto ? 0 : Number(stato.mano.punti);
 
   if (!stato.mano.nonAperto && punteggioPulito(valore) === null) {
-    errore.textContent = 'Scrivi un numero intero fra 0 e 999.';
+    errore.textContent = testo('mano.errore.punti');
     errore.hidden = false;
     return;
   }
@@ -1222,14 +1310,17 @@ async function salvaMano(evento) {
     } else if (eraPenalita) {
       suona('penalita');
       vibra([30, 45, 30]);
-      avvisa('Penalità: 100 punti.');
+      avvisa(testo('avviso.penalita'));
     } else {
       suona('carta');
-      avvisa(`Mano ${dopo.mani.length} segnata. Mazziere: ${nomeDi(dopo, dopo.mazziere)}.`);
+      avvisa(testo('avviso.mano.segnata', {
+        n: dopo.mani.length,
+        nome: nomeDi(dopo, dopo.mazziere)
+      }));
     }
   } catch (erroreSalvataggio) {
     console.error(erroreSalvataggio);
-    errore.textContent = erroreSalvataggio.message || 'Non riesco a salvare la mano.';
+    errore.textContent = erroreSalvataggio.message || testo('avviso.mano.ko');
     errore.hidden = false;
   } finally {
     stato.salvataggioInCorso = false;
@@ -1250,7 +1341,7 @@ async function annulla() {
     stato.partita = dopo;
     disegna();
     suona('annulla');
-    avvisa('Ultima mano annullata.');
+    avvisa(testo('avviso.annullata'));
   } finally {
     stato.annullamentoInCorso = false;
   }
@@ -1271,12 +1362,19 @@ function apriEsito(partita) {
 
   if (esito.tipo === 'pareggio') {
     emoji.textContent = '🤝';
-    titolo.textContent = 'Pareggio';
-    dettaglio.textContent = `Entrambi a ${esito.punti.p1} punti. Si perde a ${partita.soglia}.`;
+    titolo.textContent = testo('esito.pareggio');
+    dettaglio.textContent = testo('esito.dettaglio.pareggio', {
+      n: esito.punti.p1,
+      soglia: partita.soglia
+    });
   } else {
     emoji.textContent = '🏆';
-    titolo.textContent = `Ha vinto ${nomeDi(partita, esito.vincitore)}`;
-    dettaglio.textContent = `${nomeDi(partita, esito.perdente)} ha ${esito.punti[esito.perdente]} punti. Si perde a ${partita.soglia}.`;
+    titolo.textContent = testo('esito.vittoria', { nome: nomeDi(partita, esito.vincitore) });
+    dettaglio.textContent = testo('esito.dettaglio.vittoria', {
+      nome: nomeDi(partita, esito.perdente),
+      n: esito.punti[esito.perdente],
+      soglia: partita.soglia
+    });
   }
 
   for (const giocatore of partita.giocatori) {
@@ -1341,7 +1439,7 @@ function disegnaImpostazioni() {
       const avatar = document.createElement('button');
       avatar.type = 'button';
       avatar.className = 'avatar avatar-media';
-      avatar.setAttribute('aria-label', `Cambia l'immagine di ${giocatore.nome}`);
+      avatar.setAttribute('aria-label', testo('aria.cambia.immagine', { nome: giocatore.nome }));
       riempiAvatar(avatar, giocatore.avatar);
       avatar.addEventListener('click', () => apriAvatar('partita', giocatore.id));
 
@@ -1350,7 +1448,7 @@ function disegnaImpostazioni() {
 
       const nascosto = document.createElement('span');
       nascosto.className = 'nascosto';
-      nascosto.textContent = `Nome di ${giocatore.nome}`;
+      nascosto.textContent = testo('aria.cambia.nome', { nome: giocatore.nome });
 
       const input = document.createElement('input');
       input.type = 'text';
@@ -1374,7 +1472,7 @@ function disegnaImpostazioni() {
 
   $('#penalita-impostazioni').checked = partita ? partita.penalita100 !== false : true;
   $('#suoni-impostazioni').checked = suoniAttivi();
-  $('#conteggio-archivio').textContent = String(stato.archivio.length);
+  $('#conteggio-archivio').textContent = String(archivio().length);
 }
 
 async function cambiaNome(id, valore) {
@@ -1383,7 +1481,7 @@ async function cambiaNome(id, valore) {
   const giocatore = stato.partita.giocatori.find((g) => g.id === id);
   if (!giocatore) return;
 
-  const nome = nomePulito(valore, id === 'p1' ? 'Giocatore 1' : 'Giocatore 2');
+  const nome = nomePulito(valore, id === 'p1' ? testo('inizio.nome1.placeholder') : testo('inizio.nome2.placeholder'));
 
   if (nome === giocatore.nome) {
     const input = $(`#nome-impostazioni-${id}`);
@@ -1398,7 +1496,7 @@ async function cambiaNome(id, valore) {
 
   disegna();
   disegnaImpostazioni();
-  avvisa('Nome aggiornato.');
+  avvisa(testo('avviso.nome'));
 }
 
 async function cambiaSoglia(valore) {
@@ -1421,7 +1519,7 @@ async function cambiaSoglia(valore) {
   suona('tocco');
 
   if (stato.partita.stato === 'finita') {
-    avvisa(`Con la soglia ${soglia} la partita è finita.`);
+    avvisa(testo('avviso.soglia.finita', { n: soglia }));
   }
 }
 
@@ -1452,9 +1550,9 @@ function apriArchivio() {
 function disegnaArchivio() {
   const contenitore = $('#archivio-lista');
   contenitore.textContent = '';
-  $('#archivio-vuoto').hidden = stato.archivio.length > 0;
+  $('#archivio-vuoto').hidden = archivio().length > 0;
 
-  for (const partita of stato.archivio) {
+  for (const partita of archivio()) {
     const esito = esitoPartita(partita);
     const punti = totali(partita);
 
@@ -1472,24 +1570,30 @@ function disegnaArchivio() {
     risultato.className = 'archivio-esito';
 
     if (esito?.tipo === 'vittoria') {
-      risultato.textContent = `Vince ${nomeDi(partita, esito.vincitore)}`;
+      risultato.textContent = testo('arch.vince', { nome: nomeDi(partita, esito.vincitore) });
     } else if (esito?.tipo === 'pareggio') {
-      risultato.textContent = 'Pareggio';
+      risultato.textContent = testo('esito.pareggio');
     } else {
-      risultato.textContent = `Interrotta · ${partita.mani.length} mani`;
+      risultato.textContent = `${testo('arch.interrotta')} · ${plurale(partita.mani.length, 'parola.mano', 'parola.mani')}`;
     }
 
     testa.append(data, risultato);
 
     const dettaglio = document.createElement('p');
     dettaglio.className = 'archivio-dettaglio';
-    dettaglio.textContent = `${partita.giocatori[0].nome} ${punti.p1} · ${partita.giocatori[1].nome} ${punti.p2} · si perde a ${partita.soglia}`;
+    dettaglio.textContent = testo('arch.dettaglio', {
+      nome1: partita.giocatori[0].nome,
+      punti1: punti.p1,
+      nome2: partita.giocatori[1].nome,
+      punti2: punti.p2,
+      soglia: partita.soglia
+    });
 
     const elimina = document.createElement('button');
     elimina.type = 'button';
     elimina.className = 'elimina';
     elimina.textContent = '×';
-    elimina.setAttribute('aria-label', `Elimina la partita del ${dataLunga(partita.aggiornata)}`);
+    elimina.setAttribute('aria-label', testo('arch.elimina.aria', { data: dataLunga(partita.aggiornata) }));
     elimina.addEventListener('click', () => eliminaDalArchivio(partita));
 
     riga.append(testa, dettaglio, elimina);
@@ -1498,10 +1602,13 @@ function disegnaArchivio() {
 }
 
 async function eliminaDalArchivio(partita) {
-  if (!confirm(`Eliminare la partita del ${dataLunga(partita.aggiornata)}?`)) return;
+  if (!confirm(testo('arch.elimina.conferma', { data: dataLunga(partita.aggiornata) }))) return;
 
   try {
+    const eraSulTavolo = stato.partita?.id === partita.id;
     await eliminaPartita(partita.id);
+
+    if (eraSulTavolo) stato.partita = null;
     stato.archivio = stato.archivio.filter((p) => p.id !== partita.id);
 
     if (stato.ultima && stato.ultima.id === partita.id) {
@@ -1510,6 +1617,7 @@ async function eliminaDalArchivio(partita) {
 
     disegnaArchivio();
     disegnaImpostazioni();
+    if (eraSulTavolo) disegna();
 
     if (stato.vista === 'statistiche') {
       disegnaStatistiche();
@@ -1517,10 +1625,10 @@ async function eliminaDalArchivio(partita) {
       disegnaUltimaPartita();
     }
 
-    avvisa('Partita eliminata dall\'archivio.');
+    avvisa(testo('avviso.eliminata'));
   } catch (errore) {
     console.error(errore);
-    avvisa('Non riesco a eliminare la partita.');
+    avvisa(testo('avviso.non.elimino'));
   }
 }
 
@@ -1550,10 +1658,10 @@ async function esportaBackup() {
 
     setTimeout(() => URL.revokeObjectURL(url), 4000);
 
-    avvisa(`${partite.length} ${partite.length === 1 ? 'partita esportata' : 'partite esportate'}. Salva il file in OneDrive o Drive.`);
+    avvisa(testo(partite.length === 1 ? 'avviso.esportata' : 'avviso.esportate', { n: partite.length }));
   } catch (errore) {
     console.error(errore);
-    avvisa('Esportazione non riuscita.');
+    avvisa(testo('avviso.esporta.ko'));
   }
 }
 
@@ -1579,12 +1687,12 @@ async function importaBackup(file) {
     const partite = [...perId.values()].sort((a, b) => b.aggiornata - a.aggiornata);
 
     if (partite.length === 0) {
-      avvisa('Il file non contiene partite valide.');
+      avvisa(testo('avviso.importa.vuoto'));
       return;
     }
 
-    const parola = partite.length === 1 ? 'partita' : 'partite';
-    if (!confirm(`Il backup contiene ${partite.length} ${parola}. Sostituisco tutto quello che c'è ora?`)) {
+    const parola = testo(partite.length === 1 ? 'parola.partita' : 'parola.partite');
+    if (!confirm(testo('avviso.importa.conferma', { n: partite.length, parola }))) {
       return;
     }
 
@@ -1601,10 +1709,10 @@ async function importaBackup(file) {
     disegnaImpostazioni();
     if (dialogArchivio.open) disegnaArchivio();
 
-    avvisa(`Importate ${partite.length} ${parola}.`);
+    avvisa(testo('avviso.importate', { n: partite.length, parola }));
   } catch (errore) {
     console.error(errore);
-    avvisa('Importazione non riuscita: il file non è un backup valido.');
+    avvisa(testo('avviso.importa.ko'));
   }
 }
 
@@ -1614,7 +1722,7 @@ function aggiornaIconaSuoni() {
   const bottone = $('#interruttore-suoni');
   const attivo = suoniAttivi();
   bottone.setAttribute('aria-pressed', String(attivo));
-  bottone.setAttribute('aria-label', attivo ? 'Spegni i suoni' : 'Accendi i suoni');
+  bottone.setAttribute('aria-label', testo(attivo ? 'aria.suoni.spegni' : 'aria.suoni.accendi'));
 }
 
 function eGiaInstallata() {
@@ -1761,15 +1869,19 @@ function collegaEventi() {
   $('#suoni-impostazioni').addEventListener('change', (evento) => {
     impostaSuoni(evento.target.checked);
     aggiornaIconaSuoni();
-    avvisa(suoniAttivi() ? 'Suoni accesi.' : 'Suoni spenti.');
+    avvisa(testo(suoniAttivi() ? 'avviso.suoni.accesi' : 'avviso.suoni.spenti'));
   });
 
   $('#interruttore-suoni').addEventListener('click', () => {
     impostaSuoni(!suoniAttivi());
     aggiornaIconaSuoni();
     $('#suoni-impostazioni').checked = suoniAttivi();
-    avvisa(suoniAttivi() ? 'Suoni accesi.' : 'Suoni spenti.');
+    avvisa(testo(suoniAttivi() ? 'avviso.suoni.accesi' : 'avviso.suoni.spenti'));
   });
+
+  for (const bottone of document.querySelectorAll('[data-lingua]')) {
+    bottone.addEventListener('click', () => cambiaLingua(bottone.dataset.lingua));
+  }
 
   $('#non-aperto').addEventListener('change', (evento) => {
     if (!stato.mano) return;
@@ -1811,7 +1923,7 @@ function collegaEventi() {
       await impostaAvatar(avatar);
     } catch (erroreFoto) {
       console.error(erroreFoto);
-      errore.textContent = erroreFoto.message || 'Non riesco a leggere questa foto.';
+      errore.textContent = erroreFoto.message || testo('avatar.errore.leggi');
       errore.hidden = false;
     }
   });
@@ -1847,7 +1959,7 @@ function collegaEventi() {
 
   window.addEventListener('appinstalled', () => {
     $('#installa').hidden = true;
-    avvisa('App installata. La trovi nella schermata Home.');
+    avvisa(testo('avviso.installata'));
   });
 }
 
@@ -1856,10 +1968,12 @@ document.addEventListener('pointerdown', sbloccaSuoni, { once: true, passive: tr
 /* --- Avvio ------------------------------------------------------ */
 
 function avvia() {
+  applicaTestiStatici();
+  aggiornaLingue();
+  aggiornaIconaSuoni();
+
   $('#versione').textContent = VERSIONE_APP;
   $('#versione-2').textContent = VERSIONE_APP;
-
-  aggiornaIconaSuoni();
 
   if (eIOS() && !eGiaInstallata()) {
     $('#suggerimento-ios').hidden = false;
