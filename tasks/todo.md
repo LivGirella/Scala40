@@ -66,6 +66,27 @@ Stato: **completato il 7 dicembre 2026** (restyling e statistiche compresi).
     apertura e navigazione offline corretta (anche con parametri nell'URL).
   - `CHANGELOG.md` bilingue; procedure aggiornate in README e GUIDA.
 
+## Fase 7 — Due lingue e schermata più semplice (11 dicembre 2026)
+- [x] T20 Italiano e inglese in tutta l'app
+  - Dizionario unico `js/lingua.js` (IT/EN) con segnaposto e plurali.
+  - Due bandiere IT / EN sotto il titolo in ogni schermata e nelle impostazioni;
+    lingua salvata in `localStorage` e ripresa al riavvio.
+  - Testi fissi tradotti con `data-i18n*`, testi dinamici con `testo()` e
+    `plurale()`, date con `Intl.DateTimeFormat` nella lingua scelta.
+  - 8 test nuovi in `tests/lingua.test.mjs` (52 test verdi in tutto).
+- [x] T21 Schermata iniziale essenziale
+  - Tolte la frase di presentazione e la nota sul telefono.
+  - Pulsante "Inizia una partita" quadrato e centrato.
+  - Link in basso ridotto a "regole del gioco".
+- [x] T22 Privacy breve
+  - Impostazioni: una frase e il link alla pagina leggibile su GitHub
+    (`PRIVACY.md`); link "Privacy" nel piede verso `privacy.html`.
+- [x] T23 Rifiniture
+  - Archivio aggiornato subito dopo la fine della partita.
+  - Statistiche: "punti di media", "1 vittoria di fila"; data breve
+    nell'ultima partita e nell'archivio; risultato più naturale in inglese.
+  - Versione `1.1.3`, service worker aggiornato, `js/lingua.js` nella cache.
+
 ## Verifiche fatte
 - [x] Partita completa nel browser: nomi, foto, mani, penalità, mazziere,
       501 e 201, esito, annulla, storico, rinomina, cambio soglia.
@@ -79,6 +100,10 @@ Stato: **completato il 7 dicembre 2026** (restyling e statistiche compresi).
 - [x] Statistiche verificate nel browser con partite finite, interrotte e in
       corso, nomi uguali, percentuali, classifica, distacchi e record.
 - [x] Nuova grafica verificata su desktop e a 390×844, zero errori console.
+- [x] 11 dicembre: app verificata in italiano e in inglese nel browser (schermata
+      iniziale, nuova partita, tavolo, mano, esito, statistiche, archivio,
+      impostazioni, avatar), lingua ricordata dopo la ricarica, copia offline
+      con il server spento, zero errori console; 52 test verdi.
 
 ## Da fare per pubblicarla
 - [x] Caricare i file su GitHub Pages o Cloudflare Pages (vedi `GUIDA.md`).

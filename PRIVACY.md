@@ -1,7 +1,7 @@
 # Privacy / Informativa sulla privacy
 
-**Ultimo aggiornamento:** 7 dicembre 2026 · **Versione:** 1.0
-**Last updated:** 7 December 2026 · **Version:** 1.0
+**Ultimo aggiornamento:** 11 dicembre 2026 · **Versione:** 1.1
+**Last updated:** 11 December 2026 · **Version:** 1.1
 
 [Italiano](#italiano) · [English](#english)
 
@@ -27,7 +27,8 @@ L'app può contenere:
 
 - nomi dei giocatori (testo libero, massimo 20 caratteri);
 - avatar (emoji o foto);
-- punteggi, mani, mazziere, cronologia e impostazioni.
+- punteggi, mani, mazziere, cronologia e impostazioni;
+- la lingua scelta (italiano o inglese).
 
 **Dove:** IndexedDB e localStorage del browser, sul dispositivo dell'utente.
 
@@ -130,7 +131,8 @@ The app may contain:
 
 - player names (free text, up to 20 characters);
 - avatars (emoji or photos);
-- scores, hands, dealer, history, and settings.
+- scores, hands, dealer, history, and settings;
+- the chosen language (Italian or English).
 
 **Where:** the browser's IndexedDB and localStorage, on the user's device.
 

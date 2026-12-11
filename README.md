@@ -4,7 +4,7 @@
 
 **Online:** <https://livgirella.github.io/Scala40/>
 **Repository:** <https://github.com/LivGirella/Scala40>
-**Versione / Version:** 1.1.2 · [Note di versione / Release notes](CHANGELOG.md)
+**Versione / Version:** 1.1.3 · [Note di versione / Release notes](CHANGELOG.md)
 
 ---
 
@@ -26,8 +26,10 @@ iPhone, funziona senza rete e non manda i dati da nessuna parte.
   scaricato.
 - **Backup JSON** con le foto, esportabile e reimportabile.
 - **PWA**: installabile, offline, dati solo sul dispositivo.
-- Interfaccia in italiano; il codice può essere adattato ad altre lingue
-  (vedi [Contribuire](#contribuire-fork-e-nuove-lingue)).
+- **Due lingue, italiano e inglese**, con due bandiere sotto il titolo in ogni
+  schermata: la scelta resta memorizzata sul telefono.
+- Interfaccia essenziale: un pulsante quadrato per iniziare e la privacy in
+  poche righe, con il testo completo su GitHub.
 
 ### Privacy e GDPR
 
@@ -75,9 +77,11 @@ Test:
 ```bash
 node --test tests/regole.test.mjs
 node --test tests/statistiche.test.mjs
+node --test tests/lingua.test.mjs
 ```
 
-Sono **44 test**: 30 sulle regole e 14 sulle statistiche. Controllo di sintassi:
+Sono **52 test**: 30 sulle regole, 14 sulle statistiche e 8 sul dizionario delle
+due lingue. Controllo di sintassi:
 
 ```bash
 node --check js/app.js
@@ -114,9 +118,10 @@ cambiato.
 
 | File | Contenuto |
 |---|---|
-| `index.html` | Struttura, dialoghi e testi |
+| `index.html` | Struttura, dialoghi e testi (con `data-i18n*` per le due lingue) |
 | `privacy.html` | Informativa privacy bilingue, pubblicata sul sito |
 | `css/style.css` | Grafica e layout responsive |
+| `js/lingua.js` | Dizionario italiano/inglese, lingua scelta e plurali |
 | `js/regole.mjs` | Regole pure: partita, mani, totali, esito, sanificazione backup |
 | `js/statistiche.mjs` | Statistiche pure: classifica, percentuali, distacchi, record |
 | `js/archivio.js` | IndexedDB: lettura e scrittura delle partite |
@@ -124,7 +129,7 @@ cambiato.
 | `js/app.js` | Interfaccia, eventi, avatar, backup, statistiche |
 | `sw.js` | Cache offline e aggiornamenti |
 | `manifest.webmanifest` | Configurazione PWA |
-| `tests/` | Test di regole e statistiche |
+| `tests/` | Test di regole, statistiche e dizionario delle lingue |
 | `tools/make-icons.py` | Rigenera le icone con Pillow |
 | `PRIVACY.md` | Sorgente Markdown dell'informativa |
 | `CHANGELOG.md` | Note di versione bilingui |
@@ -161,7 +166,7 @@ possibile:
    lingua nelle impostazioni, salvando la scelta.
 4. Aggiorna `lang` nel manifest e, se serve, la formattazione di date e numeri.
 5. Aggiungi un test che controlli che ogni chiave esista in tutte le lingue.
-6. Verifica offline, su schermo piccolo e con i 44 test verdi; allega qualche
+6. Verifica offline, su schermo piccolo e con i 52 test verdi; allega qualche
    screenshot alla pull request.
 
 Non inserire dati personali, backup o foto reali nel repository: usa dati di
@@ -198,8 +203,10 @@ and iPhone, works without a network, and never sends your data anywhere.
   downloaded.
 - **JSON backup** including photos; export and re-import.
 - **PWA**: installable, offline, data stored only on the device.
-- Italian UI; the code can be adapted for other languages (see
-  [Contributing](#contributing-forks-and-new-languages)).
+- **Two languages, Italian and English**, with two flags under the title on
+  every screen; the choice is remembered on the phone.
+- Minimal interface: one square start button and a short privacy note, with the
+  full text on GitHub.
 
 ### Privacy and GDPR
 
@@ -246,9 +253,11 @@ Tests:
 ```bash
 node --test tests/regole.test.mjs
 node --test tests/statistiche.test.mjs
+node --test tests/lingua.test.mjs
 ```
 
-**44 tests**: 30 for the rules and 14 for statistics. Syntax check:
+**52 tests**: 30 for the rules, 14 for statistics, and 8 for the bilingual
+dictionary. Syntax check:
 
 ```bash
 node --check js/app.js
@@ -286,9 +295,10 @@ changed.
 
 | File | Contents |
 |---|---|
-| `index.html` | Markup, dialogs, and copy |
+| `index.html` | Markup, dialogs, and copy (with `data-i18n*` for both languages) |
 | `privacy.html` | Bilingual privacy notice, published on the site |
 | `css/style.css` | Visual design and responsive layout |
+| `js/lingua.js` | Italian/English dictionary, chosen language, plurals |
 | `js/regole.mjs` | Pure rules: game, hands, totals, outcome, backup sanitizing |
 | `js/statistiche.mjs` | Pure statistics: ranking, percentages, gaps, records |
 | `js/archivio.js` | IndexedDB: read and write games |
@@ -296,7 +306,7 @@ changed.
 | `js/app.js` | UI, events, avatars, backup, statistics |
 | `sw.js` | Offline cache and updates |
 | `manifest.webmanifest` | PWA configuration |
-| `tests/` | Rules and statistics tests |
+| `tests/` | Rules, statistics, and language dictionary tests |
 | `tools/make-icons.py` | Regenerate icons with Pillow |
 | `PRIVACY.md` | Markdown source of the privacy notice |
 | `CHANGELOG.md` | Bilingual release notes |
@@ -335,7 +345,7 @@ path:
    Settings, persisting the choice.
 4. Update `lang` in the manifest and, if needed, date and number formatting.
 5. Add a test that every key exists in every language.
-6. Test offline, on a small screen, and with all 44 tests green; attach a few
+6. Test offline, on a small screen, and with all 52 tests green; attach a few
    screenshots to the pull request.
 
 Do not commit personal data, backups, or real photos: use test data.

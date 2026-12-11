@@ -249,12 +249,35 @@ export function esitoPartita(punti, soglia) {
    fuori dalla pubblicazione i documenti di sviluppo; `robots.txt` indica ai
    motori di ricerca di seguire il sito; `.editorconfig` fissa UTF-8, LF e
    indentazione per chi contribuisce.
-5. **Versioni e cache**: la versione dell'app è `1.1.2` ed è scritta in
+5. **Versioni e cache**: la versione dell'app è `1.1.3` ed è scritta in
    `VERSIONE_APP` (`js/app.js`) e `VERSION` (`sw.js`). A ogni modifica si
-   incrementa l'ultimo numero (`1.1.2` → `1.1.3` → `1.1.4`), si aggiornano i
+   incrementa l'ultimo numero (`1.1.3` → `1.1.4` → `1.1.5`), si aggiornano i
    link `?v=` in `index.html` e `privacy.html` e si aggiunge la voce in
    `CHANGELOG.md`. `privacy.html` entra nella copia offline. La navigazione
    offline serve la pagina richiesta e non sovrascrive più `index.html` quando
    si apre l'informativa.
 6. **Note di versione**: `CHANGELOG.md` bilingue elenca per ogni versione i
    cambiamenti; README e GUIDA spiegano la procedura di incremento.
+
+## Decisioni prese (11 dicembre 2026, due lingue)
+
+1. **Due lingue**: italiano e inglese, con due bandiere (IT / EN) sotto il
+   titolo in ogni schermata e la stessa scelta nelle impostazioni. La
+   preferenza è salvata in `localStorage` (`scala40-lingua`); senza preferenza
+   si parte dall'italiano, ma un telefono in inglese apre l'app in inglese.
+2. **Un solo dizionario**: tutti i testi stanno in `js/lingua.js` (`TESTI.it` e
+   `TESTI.en`), con segnaposto `{nome}` e plurali per chiave. `testo()` torna la
+   chiave se manca la frase, così un errore si vede subito. `index.html` usa
+   `data-i18n`, `data-i18n-html`, `data-i18n-aria`, `data-i18n-title`,
+   `data-i18n-placeholder`; i testi dinamici passano da `testo()` e `plurale()`.
+3. **Schermata iniziale essenziale**: tolte la frase di presentazione e la nota
+   "Tutto resta sul tuo telefono"; il pulsante per iniziare è un quadrato
+   (~168 px) al centro; il link in basso dice "regole del gioco".
+4. **Privacy breve**: nelle impostazioni una sola frase e il link a
+   `PRIVACY.md` su GitHub (pagina leggibile, fuori dall'app); un link "Privacy"
+   nel piede porta a `privacy.html`. Meno testo tecnico nella struttura.
+5. **Archivio sempre aggiornato**: la partita appena finita è mostrata subito
+   fra le partite passate, senza ricaricare la pagina.
+6. **Test**: `tests/lingua.test.mjs` verifica chiavi uguali, frasi non vuote,
+   segnaposto coerenti, interpolazione, ripiego sulla chiave, plurali e codici
+   di lingua validi. Totale 52 test verdi.

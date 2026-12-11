@@ -31,8 +31,21 @@ Da quel momento:
 
 La partita si può chiudere e riaprire dopo giorni: riprende da dove era.
 
-Per ripassare le regole, in fondo alla schermata iniziale c'è **Come si gioca?
-Le regole su Wikipedia**; lo stesso collegamento è nelle impostazioni.
+Per ripassare le regole, in fondo alla schermata iniziale c'è **regole del
+gioco**; lo stesso collegamento è nelle impostazioni.
+
+### La lingua
+
+Sotto il titolo ci sono due bandiere, **IT** e **EN**: tocca quella che vuoi e
+l'app parla subito quella lingua, in ogni schermata. La stessa scelta è anche
+nelle impostazioni, alla voce **Lingua**. La lingua scelta resta memorizzata sul
+telefono: alla riapertura ritrovi quella.
+
+### La privacy
+
+Nelle impostazioni, alla voce **Privacy**, c'è una frase e il link **Leggi
+l'informativa**: apre una pagina leggibile su GitHub. Un piccolo link
+**Privacy** in fondo alla pagina porta all'informativa pubblicata con l'app.
 
 ### Le statistiche
 
